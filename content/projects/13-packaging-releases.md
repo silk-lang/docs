@@ -22,7 +22,7 @@ wrote /home/you/greet/build/package/greet-0.1.0.docs.json
 | --- | --- |
 | `<name>-<version>.tar.gz` | The source archive: what a dependent downloads and builds. |
 | `<name>-<version>.docs.json` | The package documentation, as `silk doc` writes it, with source paths relative to the package. It is not inside the archive, so a build of the archive never reads it. |
-| `<name>-<version>-<target>.tar.gz` | With `--bin`, one binary archive per target. |
+| `<name>-<version>-<target>.tar.gz` or `.zip` | With `--bin`, one binary archive per target (`.zip` on Windows targets, `.tar.gz` elsewhere). |
 | `SHA256SUMS` | The SHA-256 of every file this run wrote in the directory, one `<hex>  <file>` line each, as `sha256sum` writes them, so `sha256sum -c SHA256SUMS` checks a download. |
 | `<file>.minisig` | With `--sign` or `SILK_SIGNING_KEY`, a minisign signature beside each file above, `SHA256SUMS` included. |
 
@@ -32,7 +32,7 @@ The archive is named after `[package].name` and `[package].version`. Write the v
 
 The archive holds exactly what a build of the package reads, under one top directory `<name>-<version>/`:
 
-- `silk.toml`.
+- `silk.toml` and any root `build.silk`.
 - Every file below the source root (`[package].source`, by default `src`).
 - The files and directories `[package].include` names, as paths relative to the package directory. Use it for files the source embeds or reads at build time, such as `include = ["assets", "data/table.txt"]`. A file a module embeds with `Source.read`, `Source.text` or their compressed forms must be in the archive: a package that depends on the archive reads the file from it, so `silk pack` refuses when one is missing. Only modules the package's own check reads count, so a test module may embed fixtures the archive leaves out.
 - `README`, `LICENSE`, `LICENCE`, `COPYING` and `CHANGELOG` at the package root, in any case, with or without an extension (`README.md`, `license-mit.txt`).
@@ -115,16 +115,13 @@ When one member is refused, the others are still packed, and the exit status is 
 
 ## Binaries
 
-`--bin` also builds the executable of each executable package and puts it in an archive of its own, one per target:
+`--bin` plans the package via its `Plan` task (`silk plan`), builds every root final executable in the build graph, and puts each target's executables in a binary archive:
 
 ```sh
 silk pack --bin
 ```
 
 ```
-Compiling app (x86_64-unknown-linux-gnu, release)
-  ...
-Finished build/x86_64-unknown-linux-gnu/release/app in 0.80s
 wrote /home/you/app/build/package/app-0.1.0.tar.gz (2 files, 347 bytes)
 sha256 6b69492dd61486d7e48de0868de1be5f1f9cac78ddc4b3a2de091b16374bdb1e
 wrote /home/you/app/build/package/app-0.1.0.docs.json
@@ -132,13 +129,13 @@ wrote /home/you/app/build/package/app-0.1.0-x86_64-unknown-linux-gnu.tar.gz (169
 sha256 efbcb10554c5e46ad3835d9b05062ee4f069fe3f4626c9110f205bfd848f8f32
 ```
 
-The build progress goes to standard error and the `wrote` lines to standard output.
+The `wrote` lines go to standard output.
 
-- The targets are those `silk build` would build: each `--target`, otherwise the host. Cross targets need what `silk build --target` needs.
-- Binary packaging uses speed optimization without debug information unless the standard compilation options choose otherwise. Packaging does not invoke project tasks.
-- A binary archive holds `<name>-<version>-<target>/bin/<executable>` with mode 755, and the `README`, `LICENSE`, `LICENCE`, `COPYING` and `CHANGELOG` files of the package root. It is a `.tar.gz` on every target, Windows included.
-- A library has no binaries: `--bin` packs its source archive only.
-- A target that fails to build is reported as `silk build` reports it and gets no archive. The other targets are still packed.
+- The targets are those `--target` selects, or the host when omitted. Cross targets need what `silk build --target` needs.
+- Binary packaging uses speed optimization without debug information unless `--optimization`, `--debug`, or the package's `Plan` task chooses otherwise.
+- A binary archive is `<name>-<version>-<target>.zip` on Windows targets and `<name>-<version>-<target>.tar.gz` elsewhere. Inside `<name>-<version>-<target>/`, it holds each root final executable at `bin/<executable>` (mode 755 on tar archives) and the `README`, `LICENSE`, `LICENCE`, `COPYING` and `CHANGELOG` files of the package root. Transitive helper tool compilations used during build planning are excluded.
+- If the build plan produces no root final executables (for example a library), `silk pack --bin` exits with status 1 (`no executables in build plan`). Without `--bin`, `silk pack` writes the source archive only.
+- A target that fails to build gets no archive. The other targets are still packed.
 
 ## Signing
 

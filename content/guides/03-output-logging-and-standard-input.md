@@ -128,7 +128,7 @@ Caused by:
     2: function implementation is missing
 ```
 
-`LogLevel.Warning` becomes `warn`, and `wasi:logging`'s `critical` level has no Silk level. The logger formats into a 512-byte buffer, so a longer message becomes several records, in order, each ending on a whole character. A component with its own `[component].world` imports `wasi:logging/logging@0.1.0-draft` there.
+`LogLevel.Warning` becomes `warn`, and `wasi:logging`'s `critical` level has no Silk level. The logger formats into a 512-byte buffer, so a longer message becomes several records, in order, each ending on a whole character. A component with its own WIT world (configured via `Compilation.wasm`) imports `wasi:logging/logging@0.1.0-draft` there.
 
 ## Reading standard input
 

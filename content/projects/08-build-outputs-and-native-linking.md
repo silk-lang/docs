@@ -45,7 +45,7 @@ build/
   cache/                          the compiler's incremental state
 ```
 
-The mode is `dev` for `--optimization none`, `release` for `speed` and `size` for `size`. A workspace puts one `build/` at its root, or at its `output-dir`. `built.write(directory)` copies artifacts somewhere else; nothing else writes outside `build/`. Tools read `build/requests/` instead of looking for artifacts.
+The mode is `dev` for `--optimization none`, `release` for `speed` and `size` for `size`. A workspace puts one `build/` at its root. `built.write(directory)` copies artifacts somewhere else; nothing else writes outside `build/`. Tools read `build/requests/` instead of looking for artifacts.
 
 ## Intermediate stages
 
@@ -222,14 +222,14 @@ strip = 1
 
 ### Using your own copy
 
-To build against a local checkout of the SDK instead, override the archive with a directory. In the root manifest:
+To build against a local checkout of the SDK instead, override the archive in `$SILK_HOME/native-overrides.toml` on your machine:
 
 ```toml
 [native.override.dawn]
 path = "../dawn-build"
 ```
 
-or, for one machine, in `$SILK_HOME/native-overrides.toml`. An override is never fetched, a relative path is resolved against the file that names it, and the machine's file wins over the root manifest. A dependency's overrides are ignored.
+An override is never fetched, and a relative path is resolved against that file's directory.
 
 ## C libraries and platform metadata
 

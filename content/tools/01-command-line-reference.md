@@ -315,7 +315,7 @@ silk pack [--list] [--output <dir>] [--json] [--bin] [--sign <file>] [shared pro
 silk pack --new-key <path>
 ```
 
-`pack` checks the package as `check` does, then writes its release files in `build/package/`, or `--output`: the source archive `<name>-<version>.tar.gz`, the documentation `<name>-<version>.docs.json`, and `SHA256SUMS`. `--bin` also builds each target's executable, as a release build unless `--optimization` or `--debug` chooses otherwise, and writes `<name>-<version>-<target>.tar.gz`. `--sign <file>`, or the key text in `SILK_SIGNING_KEY`, writes a minisign `<file>.minisig` beside every file. `--new-key <path>` writes a new key pair and packs nothing. `--list` prints the files the source archive would hold and writes nothing.
+`pack` checks the package as `check` does, then writes its release files in `build/package/`, or `--output`: the source archive `<name>-<version>.tar.gz`, the documentation `<name>-<version>.docs.json`, and `SHA256SUMS`. `--bin` plans the package via `Plan`, builds every root final executable (using release optimization unless `--optimization` or `--debug` chooses otherwise), and writes `<name>-<version>-<target>.zip` on Windows targets or `.tar.gz` elsewhere. `--sign <file>`, or the key text in `SILK_SIGNING_KEY`, writes a minisign `<file>.minisig` beside every file. `--new-key <path>` writes a new key pair and packs nothing. `--list` prints the files the source archive would hold and writes nothing.
 
 ```
 wrote /home/you/greet/build/package/greet-0.1.0.tar.gz (4 files, 432 bytes)
