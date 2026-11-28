@@ -244,7 +244,7 @@ silk build --target wasm32-wasip1 --backend direct
 - `silk run` and `silk test` on a WASI target run the module with `wasmtime run`, giving it the current directory as `/`. `SILK_WASMTIME` names another `wasmtime`, and `Compilation.runner` another runner. Without one: `silk: running WASI needs wasmtime on PATH or SILK_WASMTIME` (exit 2).
 - A trap or an unhandled error prints the same report as on a native target. `silk run` and `silk test` set `WASMTIME_BACKTRACE_DETAILS=1`, so Wasmtime's trace shows each frame's Silk name and source line. See **Debugging**.
 - A `wasm32-wasip2` executable is a component. The compiler links a Preview 1 core module, then turns it into a component with `wasm-tools component new` and the Preview 1 command adapter, `wasi_snapshot_preview1.command.wasm` from the Wasmtime release, which `SILK_WASI_ADAPTER` must name. `SILK_WASM_TOOLS` names another `wasm-tools`. Without them the link fails with `silk: wasm32-wasip2 needs wasm-tools on PATH or SILK_WASM_TOOLS` or `silk: wasm32-wasip2 needs SILK_WASI_ADAPTER pointing to wasi_snapshot_preview1.command.wasm` (exit 2).
-- The component implements the WASI command world in the std lib's `wit/` folder, unless the manifest names its own with `[component]`; see The manifest.
+- The component implements the WASI command world in the std lib's `wit/` folder, unless the build configures a custom WIT world with `Compilation.wasm`; see Builds and targets in `src/tasks.silk`.
 - Sockets, name resolution and the HTTP client and server exist only on `wasm32-wasip2`. See The standard library.
 
 ## Profile-guided optimization

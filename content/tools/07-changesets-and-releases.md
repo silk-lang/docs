@@ -172,8 +172,6 @@ All `[release]` keys in `silk.toml` are optional. The tool works without the tab
 | Key | Value | Effect |
 | --- | --- | --- |
 | `version-file` | A `.silk` path relative to the package directory | `version` writes the package version into this module |
-| `repository` | `"owner/repo"` on GitHub | Where packages that depend on yours find your published releases |
-| `directory` | A path inside that repository | Where your package lives in the repository, when it is not at the top |
 
 ### Use the version in code
 
@@ -263,14 +261,14 @@ silk change since geo --source ../geo --from 0.2.0
 | Selector or option | Meaning |
 | --- | --- |
 | (none) | The compiler's own changes since this package's `silk-version`, fetched from GitHub |
-| a dependency name | That dependency's changes since the installed version, fetched from its `[release] repository` |
+| a dependency name | That dependency's changes since the installed version, fetched from its `[package].repository` URL |
 | a version | This package's own history since that version, read locally |
 | `--from VERSION` | Start after this version instead of the installed one |
 | `--to VERSION` | Stop at this exact release, build metadata included |
 | `--source PATH` | Read a checkout or a snapshot TOML file instead of GitHub, relative to the project root |
 | `--json` | JSON output for tools |
 
-A dependency without `repository` in its `[release]` table can be read only with `--source`; otherwise `since` fails with `Dependency has no published history source. Declare [release] repository = "owner/repo" in its manifest, or supply --source PATH.` When nothing newer exists, it prints `No new recorded change entries in this range.` Fetching from GitHub uses HTTPS with the certificate bundle in `SSL_CERT_FILE` when set, and fails when access is denied or rate-limited.
+A dependency without a GitHub `repository` URL in its `[package]` table can be read only with `--source`; otherwise `since` fails with `Dependency has no published history source. Declare [package].repository as a GitHub URL in its manifest, or supply --source PATH.` When nothing newer exists, it prints `No new recorded change entries in this range.` Fetching from GitHub uses HTTPS with the certificate bundle in `SSL_CERT_FILE` when set, and fails when access is denied or rate-limited.
 
 ## Workspaces and other directories
 

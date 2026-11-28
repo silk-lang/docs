@@ -26,6 +26,7 @@
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -76,7 +77,15 @@ const functionBody = (text: string, name: string): string => {
 
 const intrinsicSource = read('compiler/src/semantic/Intrinsic.silk')
 const storageSource = read('compiler/src/semantic/StorageOperation.silk')
-const semanticSource = read('compiler/src/semantic/Semantic.silk')
+const semanticSource = [
+  'compiler/src/semantic/Semantic.silk',
+  'compiler/src/semantic/CallResolution.silk',
+  'compiler/src/semantic/Implementations.silk',
+  'compiler/src/semantic/NameResolution.silk',
+]
+  .filter(path => existsSync(join(silkRoot, path)))
+  .map(read)
+  .join('\n')
 const scalarSource = read('compiler/src/semantic/ScalarOperation.silk')
 const sealedSource = read('compiler/src/semantic/SealedCore.silk')
 const operatorsSource = read('stdlib/intrinsic/operators.silk')

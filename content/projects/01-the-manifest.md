@@ -48,11 +48,11 @@ codegen = { path = "../codegen", tools = true }
 
 ## Workspace
 
-`[workspace]` declares `members`, an optional shared `output-dir`, `silk-version`, and shared dependencies. Artifact paths are `<output-dir>/<target>/<mode>/<name>`. The default output directory is `build`.
+`[workspace]` declares `members`, `silk-version`, and shared dependencies. Workspace build outputs always go to `build/` (`build/<target>/<mode>/<name>`).
 
 ## Native archives
 
-`[native.archive.<name>]` pins downloaded data with `url`, `sha256` and optional `strip`. `[native.override]` supplies local archive replacements. Native sources, libraries, flags and platform SDK selection are expressed by a typed `build.silk` plan or a root `Compilation`.
+`[native.archive.<name>]` pins downloaded data with `url`, `sha256` and optional `strip`. Local machine overrides live in `$SILK_HOME/native-overrides.toml` (`[native.override.<name>]`), not in package manifests. Native sources, libraries, flags and platform SDK selection are expressed by a typed `build.silk` plan or a root `Compilation`.
 
 ## &#91;&#91;post-init\]\]
 
@@ -65,15 +65,6 @@ Commands a template runs once, when `silk init --template` creates a project fro
 
 Each command runs in the build tool sandbox, with `SILK_VERSION` set to the creating compiler's release. See Project templates. Work around a build, such as checks before it, is a command in `src/tasks.silk`; see Tasks and build graphs.
 
-## &#91;component\]
-
-Only a `wasm32-wasip2` executable reads it. Without the table, the component uses the WASI command world the std lib carries.
-
-| Key | Value | Meaning |
-| --- | --- | --- |
-| `wit` | string | A WIT file or directory below the package directory. |
-| `world` | string | The WIT world the component implements. Required with `wit`. |
-
 ## &#91;unstable\]
 
 Settings that may still change shape before they settle.
@@ -82,7 +73,7 @@ Settings that may still change shape before they settle.
 | --- | --- | --- | --- |
 | `composition` | table | std lib catalog | Runtime composition: which runtime module starts the program. Advanced. |
 
-`composition` takes `runtimes`, `defaults`, `components`, `retention` and `requirements`. `requirements`, when it lists anything, is refused. The entries of its lists take only these keys:
+`composition` takes `runtimes`, `defaults`, `components` and `retention`. The entries of its lists take only these keys:
 
 | List | Entry keys |
 | --- | --- |
@@ -96,7 +87,7 @@ Build outputs and native linking covers what they do.
 
 ## &#91;release\]
 
-Read only by `silk change`, the release notes command. Its keys (`repository`, `directory`, `version-file`) are described with that command in the Tools section. Builds ignore the table. It was called `[changes]` before; a manifest that still uses that name is refused.
+Read only by `silk change`, the release notes command. Its `version-file` key is described with that command in the Tools section, and `silk change since` reads the GitHub URL from `[package].repository`. Builds ignore the table. It was called `[changes]` before; a manifest that still uses that name is refused.
 
 ## &#91;tool.\<name>\]
 

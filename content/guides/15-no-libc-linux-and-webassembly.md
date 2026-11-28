@@ -479,12 +479,17 @@ sum of squares to 10: 385
 silk: wasm32-wasip2 needs wasm-tools on PATH or SILK_WASM_TOOLS
 ```
 
-The component targets the std lib's bundled WIT, `<silk>/lib/silk/stdlib/wit/world.wit`, at WASI 0.2.12. Its `command` world is the CLI imports plus outgoing HTTP, and its `http` world is `wasi:http/proxy`. A package can name its own WIT directory and world in its manifest:
+The component targets the std lib's bundled WIT, `<silk>/lib/silk/stdlib/wit/world.wit`, at WASI 0.2.12. Its `command` world is the CLI imports plus outgoing HTTP, and its `http` world is `wasi:http/proxy`. A package can name its own WIT directory and world through `Compilation.wasm` (`WasmSettings`) in `src/tasks.silk`:
 
-```toml
-[component]
-wit = "wit"
-world = "my-world"
+```silk
+let wasm = WasmSettings {
+  importMemory: Option<bool>.none(),
+  sharedMemory: Option<bool>.none(),
+  exportTable: Option<bool>.none(),
+  executionModel: Option<String>.some(run String.copy("reactor")),
+  wit: Option<String>.some(run String.copy("wit")),
+  world: Option<String>.some(run String.copy("my-world")),
+}
 ```
 
 Only Preview 2 has networking. These modules exist on `wasm32-wasip2` and declare nothing on Preview 1:

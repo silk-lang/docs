@@ -24,8 +24,8 @@ The removed options are unknown options: `unknown option --profile`, `unknown op
 
 | Before | After | Section |
 | --- | --- | --- |
-| `[package]`, `[dependencies]`, `[workspace]`, `[release]`, `[pack]`, `[tool]`, `[[post-init]]`, `[component]`, `[unstable]` | Unchanged | |
-| `[native.archive]`, `[native.override]` | Unchanged; `Plan.archivePath` names a file in an archive | Native archives |
+| `[package]`, `[dependencies]`, `[workspace]`, `[release]`, `[tool]`, `[[post-init]]`, `[unstable]` | Unchanged (`output-dir`, `[release].repository`/`directory`, `[unstable].composition.requirements` removed; `[component]` and `[pack]` removed) | |
+| `[native.archive]` | Unchanged; `[native.override]` lives only in `$SILK_HOME/native-overrides.toml`; `Plan.archivePath` names a file in an archive | Native archives |
 | `[profiles.release]` and `--profile release` | `--release`, or `--optimization` and `--debug` | Release builds |
 | A profile's `target`, `[build].targets` | `--target`, or a `Build` command that picks the targets | Targets |
 | Any other profile key | A `Compilation` setting of the same name | Profile keys |
@@ -35,7 +35,7 @@ The removed options are unknown options: `unknown option --profile`, `unknown op
 | A profile's `dependencies`, `[profiles.tasks.dependencies]` | `[dependencies]`; a dependency is fetched only when a compilation imports it | Dependencies of one compilation |
 | `[profiles.tasks]` | Nothing: `src/tasks.silk` builds as the tasks program | Tasks |
 | `[build].stage` | `Compilation.emit`, or `--emit` for a single file | Stages |
-| `[build].output-dir` | `[workspace].output-dir` | Output directory |
+| `[build].output-dir` | Always `build/` (package or workspace root) | Output directory |
 | `[build].tools` | `tools = true` on the dependency's entry | Tool steps |
 | `[build].unsandboxed-tools` | `--unsandboxed-tools` on the command line | Tool steps |
 | `[native].sources`, `[native].link` and their `os` filter | `build.silk` plan steps, with an `if` on the target | Native sources and links |
@@ -295,7 +295,7 @@ A single file still takes `--emit`: `silk build main.silk -o main.ll --emit llvm
 
 ## Output directory
 
-`[build].output-dir` is gone. A workspace still sets one with `[workspace].output-dir`; a single package always writes `build/`. Use `built.write("dist")` in a command to put artifacts somewhere else.
+`[build].output-dir` and `[workspace].output-dir` are gone. Single packages and workspaces both write to `build/`. Use `built.write("dist")` in a command to put artifacts somewhere else.
 
 ## Tool steps
 
@@ -541,7 +541,7 @@ Projects moved to the `0.1.0-pipeline.1` preview need two more changes:
 
 ## A checklist
 
-1. Delete `[profiles]`, `[build]`, `[config]`, `[tasks]`, `[[generate]]` and the `[native]` lists from every `silk.toml`; keep `[native.archive]` and `[native.override]`.
+1. Delete `[profiles]`, `[build]`, `[config]`, `[tasks]`, `[[generate]]`, `[component]`, `[pack]`, `[native.override]` and the `[native]` lists from every `silk.toml`; keep `[native.archive]` (and move any `[native.override]` entries to `$SILK_HOME/native-overrides.toml`).
 2. Change library kinds to `kind = "library"`.
 3. Move `[build].tools` entries to `tools = true` on each dependency.
 4. Rewrite `build.silk` as a typed `Plan`, adding what `[native]` listed.

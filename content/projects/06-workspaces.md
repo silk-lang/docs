@@ -32,7 +32,6 @@ To bring in a package that already exists, move it into the folder and add it to
 | Key | Meaning |
 | --- | --- |
 | `members` | Required. Member directories, relative to the workspace manifest. `"apps/*"` adds every child directory of `apps`. |
-| `output-dir` | Shared output directory. Default `"build"`. |
 | `silk-version` | The Silk toolchain for the workspace and every member it lists. Overrides the members' own `silk-version`. Must be a semantic version. |
 | `dependencies` | The `[workspace.dependencies]` table: dependencies written once for members to take by name. See **Shared dependencies**. |
 
@@ -47,7 +46,7 @@ To bring in a package that already exists, move it into the folder and add it to
 | No manifest there | ``workspace.members entry `missing` names a directory without a silk.toml`` |
 | Outside the workspace | ``workspace.members entry `../elsewhere` must name a directory inside the workspace`` |
 | Same package name | ``workspace.members entry `loose/stray2` names a package whose name another member already has`` |
-| Unknown key, such as `ouput-dir` on line 3 | `3: workspace.ouput-dir is not a supported field; did you mean workspace.output-dir?` |
+| Unknown key, such as `memebrs` on line 2 | `2: workspace.memebrs is not a supported field; did you mean workspace.members?` |
 | A `silk-version` that is not a version | `workspace.silk-version must be a valid semantic version` |
 
 ## Members still depend explicitly
