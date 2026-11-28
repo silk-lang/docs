@@ -12,7 +12,7 @@ name = "hello"
 version = "0.1.0"
 ```
 
-The default executable root is `src/main.silk`. A library uses `kind = "library"` and defaults to `src/lib.silk`.
+Conventional roots live below `[package].source` (`src/` by default) and are all optional: `src/main.silk` for an executable, `src/lib.silk` (or the first existing module of `exports`) for a library, and `src/tests.silk` for standalone tests. A package with none of them (such as a tasks-only package) is valid too.
 
 ## &#91;package\]
 
@@ -20,9 +20,7 @@ The default executable root is `src/main.silk`. A library uses `kind = "library"
 | --- | --- | --- | --- |
 | `name` | yes | string | Package name. Starts with a lowercase ASCII letter; then lowercase letters, digits or `_` (`-` is still accepted). `self`, `silk` and `silkc` are reserved. |
 | `version` | no | string | Full semantic version, such as `"0.1.0"`. Default `"0.0.0"`. `"0.1"` is refused. |
-| `source` | no | string | The source root: the directory module paths are relative to, relative to the manifest. Default `"src"`. Keep it inside the package. |
-| `main` | no | string | The root module file, relative to `source`. Default `"main.silk"`, or `"lib.silk"` for a library `kind`. A program's root module declares `main`. |
-| `kind` | no | string | The source package kind: `"executable"` (the default) or `"library"`. A graph chooses the compiled artifact kind. |
+| `source` | no | string | The source root: the directory module paths and conventional roots are relative to, relative to the manifest. Default `"src"`. Keep it inside the package. |
 | `silk-version` | no | string | The Silk version the package runs with. `silk init` writes the running compiler's version. The `silk` tool hands every command in the package to that version's compiler; `"0.0.0"` pins nothing. A workspace's own `silk-version` wins. Set it with `silk set`; see "Silk versions" in the Command-line reference. |
 | `exports` | no | array of strings | Modules other packages may import, in import spelling (`"Board"`, `"codec.Json"`). Each must exist. |
 | `include` | no | array of strings | Files and directories outside the source root that `silk pack` puts in the source archive, relative to the package directory, such as `["assets"]`. See **Packaging releases**. |
@@ -30,7 +28,7 @@ The default executable root is `src/main.silk`. A library uses `kind = "library"
 | `description`, `license`, `repository`, `homepage`, `readme` | no | string | Publishing metadata. Builds never read it. In a template, `silk init --list` shows the `description`; see Project templates. |
 | `authors`, `keywords` | no | array of strings | Publishing metadata. Builds never read it. |
 
-A `library` is Silk source for other packages to import: `silk build` checks it and makes no file. To make an archive, a shared library or an object, a root command builds a `Compilation.staticArchive`, `loadableModule` or `object`; see Build outputs and native linking.
+A package with a library root (`src/lib.silk` or `exports`) and no `src/main.silk` is Silk source for other packages to import: `silk build` checks it and makes no file. To make an archive, a shared library or an object, a command in `tasks.silk` builds a `Compilation.staticArchive`, `loadableModule` or `object`; see Build outputs and native linking.
 
 The package identity is `name@version`, such as `hello@0.1.0`. Diagnostics, resolved parameter bindings and symbol maps use it.
 

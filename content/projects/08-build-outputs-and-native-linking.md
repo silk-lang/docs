@@ -4,7 +4,7 @@ This page covers what a build writes and how Silk code links with C: artifact ki
 
 ## Artifacts
 
-`[package].kind` says what a package is to its dependents: `executable` (the default) or `library`. The built-in `silk build` links an executable and only checks a library, which other packages compile from source. Every other kind of file is a compilation in a command of `tasks.silk`, chosen by its constructor:
+Without a custom `tasks.silk` build command, `silk build` links an executable when `src/main.silk` exists and checks a library when `src/lib.silk` or `exports[0]` exists; rootless packages are skipped. Other kinds of files are compilations in `tasks.silk`, chosen by their constructor:
 
 | Constructor | Writes | For |
 | --- | --- | --- |

@@ -62,7 +62,7 @@ Terms the book and the reference use, with the reference page that defines each 
 | Reborrow | Borrowing again through an existing reference, as in `&mut x.*`. | Borrowing |
 | Referent | The value a reference points to, reached with `.*`. | Borrowing |
 | Role marker | `#Role` after a reference type, as in `&Port #Reader`. The parser accepts it; this compiler reports it as unsupported. Requirement rows name a role with `at` instead. | Services and providers |
-| Root module | The module `[package].main` names below `[package].source`; by default `src/main.silk`, or `src/lib.silk` for a library. | The manifest |
+| Root module | A conventional module below `[package].source` (`src/main.silk`, `src/lib.silk` or the first entry of `exports`, or `src/tests.silk`), or the root given to a compilation in `tasks.silk`. | The manifest |
 | `run` | The prefix that executes an Effect and yields its success value. | Effects and run |
 | Row variable | `?R` in a generic list: a parameter that stands for a whole requirement row. | Services and providers |
 | Scheduler | The service that runs fibers. `LocalScheduler` is the provided implementation. | Fibers and scheduling |
