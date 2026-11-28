@@ -135,7 +135,7 @@ Finished build/x86_64-unknown-linux-gnu/dev/store in 0.55s
 Finished 2 packages in 0.63s
 ```
 
-- Each member reports its own phases and ends with its own `Finished` or `Failed` line. `pricing` is a `library`, so it is checked and makes no file. The path in a member's `Finished` line is relative to the folder you ran the command in. Run from inside a member, it is outside that folder, so it is printed in full: `Finished /home/you/shop/build/x86_64-unknown-linux-gnu/dev/store in 0.48s`.
+- Each member reports its own phases and ends with its own `Finished` or `Failed` line. `pricing` has no `src/main.silk`, so `silk build` checks its library root without building a program; members with only `tasks.silk` or `src/tests.silk` are built or tested according to the roots they have. The path in a member's `Finished` line is relative to the folder you ran the command in. Run from inside a member, it is outside that folder, so it is printed in full: `Finished /home/you/shop/build/x86_64-unknown-linux-gnu/dev/store in 0.48s`.
 - The last line counts packages. A failing member does not stop the others; the last line then reads like `Failed 1 of 3 packages in 2.10s`, and the command exits 1.
 - On a terminal, each finished member collapses to one line, and the member in progress is labeled with its position, such as `[2/2] store`. See **Diagnostics and silk check** in Tools for how progress output works.
 - `silk test` still prints a `Package <name> (<dir>)` heading for each member and ends with `Workspace summary: 2 packages succeeded, 0 failed`.
@@ -193,7 +193,7 @@ silk: `run` runs one package; pass --package <name> to choose a workspace member
 silk run -p tools
 ```
 
-`-p` naming a library is refused: `Cannot run library artifact` (exit 2). The program runs in the current directory, not in the member's folder.
+`-p` naming a package without `src/main.silk` is refused (`has no root module: src/main.silk does not exist`, exit 1). The program runs in the current directory, not in the member's folder.
 
 ## The shared output directory
 
@@ -208,7 +208,7 @@ build/x86_64-unknown-linux-gnu/dev/pricing-tests
 build/x86_64-unknown-linux-gnu/dev/store-tests
 ```
 
-`pricing` is a `library`, so `silk build` makes no file for it; its test runner is still built.
+`pricing` has no `src/main.silk`, so `silk build` makes no file for it; its test runner is still built.
 
 This holds when you build from inside a member folder too. The enclosing workspace owns the output directory. Artifacts, saved requests and cached steps share that root.
 

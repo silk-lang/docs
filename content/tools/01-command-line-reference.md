@@ -85,7 +85,7 @@ Creates a package in `path`, or in the current directory. The package name comes
 | `silk init app` | An executable from the official `default` template, `silk-lang/examples/default`: `silk.toml`, `src/main.silk`, `.gitignore`. Needs `git` and the network |
 | `silk init app -t <template>` | A package or a workspace from a template. `-t` is short for `--template` |
 | `silk init app -t minimal` | The same executable, written by the compiler itself, offline |
-| `silk init --lib util` | A library: `src/lib.silk`, `kind = "library"`, `exports = ["lib"]`. Written by the compiler, offline |
+| `silk init --lib util` | A library: `src/lib.silk`, `exports = ["lib"]`. Written by the compiler, offline |
 | `silk init --workspace ws` | A workspace root with `.gitignore` and one starter executable member, `app`: `[workspace] members = ["app"]`. `--name` names the member. Written by the compiler, offline |
 
 A template is `<owner>/<repository>[/<directory>...][@<revision>]` on GitHub; one segment alone, such as `hello`, names a directory of `silk-lang/examples`. A project made from a template reports the commit it came from:

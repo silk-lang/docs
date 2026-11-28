@@ -1,6 +1,6 @@
 # Libraries and exports
 
-A library is a package that other packages depend on. Its `[package].exports` lists the modules they may import. A `library` is checked by the built-in `silk build`. A command chooses an artifact when a C program or another external consumer needs a compiled file.
+A library is a package that other packages depend on. Its `[package].exports` lists the modules they may import. When it has a library root and no `src/main.silk`, the built-in `silk build` checks it. A command chooses an artifact when a C program or another external consumer needs a compiled file.
 
 ## Exports
 
@@ -9,11 +9,10 @@ A library is a package that other packages depend on. Its `[package].exports` li
 name = "text-utils"
 version = "0.1.0"
 silk-version = "0.1.0"
-kind = "library"
 exports = ["lib", "Ffi"]
 ```
 
-A library kind's root module defaults to `src/lib.silk`.
+A library's root module defaults to `src/lib.silk`, or the first existing module of `exports` when `src/lib.silk` is absent.
 
 - Each entry is a module name in import spelling, relative to the source root: `"lib"`, `"codec.Json"`.
 - Every entry must name an existing file. The list is checked before anything compiles.
@@ -73,7 +72,7 @@ A package that depends on it writes `2.0 * Vector { x: 1.5, y: 3.0 }`. The rule 
 
 ## Library artifacts
 
-Packages that depend on a library compile its source with their own. The file matters only when something outside Silk links the library. When nothing does, `kind = "library"` makes no file at all: `silk build` checks the package.
+Packages that depend on a library compile its source with their own. The file matters only when something outside Silk links the library. When nothing does and the package has no `src/main.silk`, `silk build` checks the package and makes no file at all.
 
 | Compilation constructor | File |
 | --- | --- |
@@ -82,7 +81,7 @@ Packages that depend on a library compile its source with their own. The file ma
 | `loadableModule` | `lib<name>.so`, `lib<name>.dylib` or `<name>.dll` |
 | `executable` | `<name>` or `<name>.exe` |
 
-Artifact forms belong to the graph. The manifest has only `library` and `executable` kinds. Shared native libraries require dynamic linking and position-independent code. See **Tasks and build graphs** and **Build outputs and native linking**.
+Artifact forms belong to the graph rather than the manifest. Shared native libraries require dynamic linking and position-independent code. See **Tasks and build graphs** and **Build outputs and native linking**.
 
 - A library has no runtime. Its roots are its `export "C"` functions and statics, plus what they reach. A library with no C exports builds an empty archive: the build's `codegen` row reads `0 functions`.
 - The archive holds the compiled Silk code, not libc. Link it with a C toolchain that supplies libc.
@@ -126,7 +125,7 @@ export "C" fn tu_is_space(byte: u8) -> i32 {
 }
 ```
 
-Keep `exports = ["lib", "Ffi"]` and `kind = "library"` in the manifest. Add `src/tasks.silk` to build an archive for the C consumer:
+Keep `exports = ["lib", "Ffi"]` in the manifest. Add `src/tasks.silk` to build an archive for the C consumer:
 
 ```silk
 import silk.build.graph { Compilation, BuildError }

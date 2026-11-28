@@ -16,7 +16,7 @@ Invalid Silk project manifest /home/you/app/silk.toml:5: profiles is not a suppo
 | `[tasks]` | `tasks is not a supported field` |
 | `[[generate]]` | `generate is not a supported field` |
 | `[native].link`, `[native].sources`, `function-order`, `platform-supply` | `native.link is not a supported field`, and so on |
-| `kind = "static-library"`, `"shared-library"`, `"object"` | `package.kind: expected text that matches /^(executable\|library)$/, got text` |
+| `[package].main`, `[package].kind` | `package.main is not a supported field`, `package.kind is not a supported field` |
 
 The removed options are unknown options: `unknown option --profile`, `unknown option --profile-input`, `unknown option --no-hooks`, and `silk: unknown command generate`.
 
@@ -29,8 +29,8 @@ The removed options are unknown options: `unknown option --profile`, `unknown op
 | `[profiles.release]` and `--profile release` | `--release`, or `--optimization` and `--debug` | Release builds |
 | A profile's `target`, `[build].targets` | `--target`, or a `Build` command that picks the targets | Targets |
 | Any other profile key | A `Compilation` setting of the same name | Profile keys |
-| A profile's `main` and `artifact` | `Compilation.executable`, `loadableModule`, `staticArchive`, `object` | Other programs and artifacts |
-| `[package].kind` library kinds | `kind = "library"` and an artifact constructor in a command | Library kinds |
+| A profile's `main` and `artifact`, or `[package].main` | Conventional roots (`src/main.silk`, `src/lib.silk`, `src/tests.silk`) or `Compilation.executable`, `loadableModule`, `staticArchive`, `object` | Other programs and artifacts |
+| `[package].kind` | Conventional library roots (`src/lib.silk` / `exports`) without `src/main.silk`, and an artifact constructor in a command | Library kinds |
 | `[config]`, a profile's `config` | `Package.set` | Parameters |
 | A profile's `dependencies`, `[profiles.tasks.dependencies]` | `[dependencies]`; a dependency is fetched only when a compilation imports it | Dependencies of one compilation |
 | `[profiles.tasks]` | Nothing: `src/tasks.silk` builds as the tasks program | Tasks |
@@ -198,7 +198,7 @@ The root is relative to the package directory now, not to `[package].source`, so
 
 ## Library kinds
 
-`[package].kind` takes only `executable` and `library`. A package that was a `static-library`, `shared-library` or `object` is a `library`, and a command builds the file:
+`[package]` no longer accepts `kind` or `main`. Built-in commands look for optional conventional roots below `[package].source` (`src/main.silk`, `src/lib.silk` else `exports[0]`, and `src/tests.silk`). A package with `src/lib.silk` (or `exports`) and no `src/main.silk` is checked by `silk build` and emits no file; a command in `tasks.silk` builds an archive, shared library or object:
 
 ```toml
 # Before
@@ -211,7 +211,6 @@ kind = "static-library"
 # After
 [package]
 name = "vec"
-kind = "library"
 exports = ["lib"]
 ```
 
@@ -542,7 +541,7 @@ Projects moved to the `0.1.0-pipeline.1` preview need two more changes:
 ## A checklist
 
 1. Delete `[profiles]`, `[build]`, `[config]`, `[tasks]`, `[[generate]]`, `[component]`, `[pack]`, `[native.override]` and the `[native]` lists from every `silk.toml`; keep `[native.archive]` (and move any `[native.override]` entries to `$SILK_HOME/native-overrides.toml`).
-2. Change library kinds to `kind = "library"`.
+2. Remove `main` and `kind` from `[package]` (keep executables at `src/main.silk`, libraries at `src/lib.silk` and/or `exports`, standalone test suites at `src/tests.silk`, and custom roots in `src/tasks.silk`).
 3. Move `[build].tools` entries to `tools = true` on each dependency.
 4. Rewrite `build.silk` as a typed `Plan`, adding what `[native]` listed.
 5. Replace `--profile` in scripts and CI with `--release`, `--optimization`, `--debug` and `--target`.

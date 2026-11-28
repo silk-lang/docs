@@ -241,14 +241,13 @@ Here is the manifest that `silk init --lib` wrote, `taskcore/silk.toml`, after o
 name = "taskcore"
 version = "0.1.0"
 silk-version = "0.1.0"
-kind = "library"
 exports = ["Board", "Task", "Text", "Store"]
 ```
 
-Two lines deserve a closer look:
+Notice `exports`:
 
-- `kind = "library"` says this package is Silk source for other packages, not a program. `silk build` checks it and makes no file of its own. Its root module, where the package starts, is `src/lib.silk`, since a library has no `main`. Module paths are relative to `src`, so `src/Board.silk` is the module `Board`.
 - `exports` lists the modules that other packages may import. The rest stay internal to `taskcore`.
+- Because `taskcore` has `src/lib.silk` and no `src/main.silk`, it is Silk source for other packages rather than a program: `silk build` checks it and makes no file of its own. Module paths are relative to `src`, so `src/Board.silk` is the module `Board`.
 
 The change is `exports`. The generated manifest said `exports = ["lib"]`, because `add` lived in `lib`. Now the board code lives in `Board.silk`, `Store.silk`, `Task.silk` and `Text.silk`, so those are the modules to export. The example `add` and its test go, and `lib.silk` keeps only a comment:
 
@@ -761,7 +760,7 @@ Plain `silk format` rewrites the files in place. Nearly every file is listed bec
 - A file is a module, named by its path: `src/cli/Command.silk` is `cli.Command`.
 - Everything is private to its module until marked `pub`, including struct fields and union variant fields.
 - `silk init --workspace` makes a workspace, and `silk init --lib` inside it adds a library package to `members`.
-- A library package sets `kind = "library"` and names its `exports`. Check, build and test cover every exported module, and an entry that names no module is refused.
+- A library package names its `exports` and keeps its Silk entry at `src/lib.silk` without a `src/main.silk`. Check, build and test cover every exported module, and an entry that names no module is refused.
 - `silk add ../taskcore` writes the `[dependencies]` entry, and the program imports `taskcore.Module { ... }`. Use `as` when a module and a name collide.
 - Package parameters live in the root module; pass their values to other modules as arguments.
 - `silk test` runs a package's tests, `--workspace` and `-p` choose packages from one place, `--filter` narrows the tests by their `module::name`, and modules may import each other in a cycle.

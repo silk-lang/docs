@@ -23,7 +23,7 @@ HostRow     = '?' '&' 'mut' 'HostInput'
 
 | Problem | Message |
 | --- | --- |
-| No `main` in the root module | Entry point `main` is missing: the entry module must declare `pub fn main`, or a library package sets `kind = "library"` under `[package]` in silk.toml |
+| No `main` in the root module | Entry point `main` is missing: an executable entry module (main.silk) must declare `pub fn main` |
 | `main` is not `pub` | Entry point `main` must be `pub` |
 | `main` declares a parameter | Entry point `main` must take no parameters |
 | Unsupported result type, requirement, or a failure type without `Debug` | Entry point `main` has a result the selected runtime cannot start; the default runtime accepts i32, (), or an Effect producing () or i32 that requires at most `&mut HostInput` and whose errors all implement `Debug` |

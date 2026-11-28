@@ -127,11 +127,11 @@ silk test: the test did not finish within 2 s; pass --timeout <seconds> to chang
 
 ## Which tests are discovered
 
-`silk test` does not scan the source folder. It starts at the package's root module, `src/main.silk` unless `[package]` says otherwise, and follows imports, the same way `silk check` does. In a library, every module listed in `exports` is a starting point too. A test in a file that nothing imports is never discovered.
+`silk test` does not scan the source folder. It starts at `src/tests.silk` under `[package].source` when it exists, or otherwise from `src/main.silk` and `src/lib.silk` (or the first module in `exports`) plus every module listed in `exports`, and follows imports, the same way `silk check` does. A test in another file that none of them imports is never discovered unless you start from it with `--root`.
 
-In a library, a test file that no exported module imports is not checked either, so even a type error in it goes unnoticed by `silk check` and `silk test`. Import it from an exported module, or keep the tests in a file such as `src/tests.silk` and run them with `--root`.
+Even a type error in an unimported test file goes unnoticed by `silk check` and `silk test`. Keep standalone tests in `src/tests.silk`, import them from a root or exported module, or pass `--root`.
 
-In a program, a test in `src/extra.silk` is not found while `main.silk` does not import `extra`. Two ways to reach it:
+In a package without `src/tests.silk`, a test in `src/extra.silk` is not found while neither `main.silk` nor `lib.silk` imports `extra`. Two ways to reach it:
 
 - Start discovery from that file with `--root`. The path is relative to the package directory and must be under the source root:
 
@@ -146,7 +146,7 @@ In a program, a test in `src/extra.silk` is not found while `main.silk` does not
   Tests  1 passed, 0 failed (0 cached, 1 executed, 1 selected, 1 discovered)
   Time   546 us
   ```
-- Import the test module from the root module, for example `import tests` in `main.silk`, so a plain `silk test` finds it. Chapter 12 of the book uses this layout, with tests in `src/tests.silk` and helpers in `src/tests/`.
+- Keep standalone tests in `src/tests.silk`, or import the test module from a root module (`src/main.silk` or `src/lib.silk`), so a plain `silk test` finds them. Chapter 12 of the book places test helpers in `src/tests/`.
 
 ## Choose which tests run
 
