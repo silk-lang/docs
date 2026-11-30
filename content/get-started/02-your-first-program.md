@@ -47,7 +47,7 @@ silk-version = "0.1.0"
 
 The manifest does not name the root module, because `silk run` and `silk build` look for `src/main.silk`, which `silk init` made. The compiler starts reading there and finds other files through imports. `source` in `[package]` moves that directory; see The manifest in the Projects section.
 
-`.gitignore` holds one line, `/build/`. Compiled output goes to `build/`, and you don't commit it.
+`.gitignore` holds two lines: `/build/`, where compiled output goes, and `/silk.local.toml`, local dependency overrides (see Dependencies in the Projects section). You don't commit either.
 
 `src/main.silk` is a complete program:
 
