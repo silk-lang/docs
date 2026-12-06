@@ -8,6 +8,7 @@ These members describe the size of a type, acquire and adopt allocations, and tu
 - `rawBufferFrom` turns an allocation into an `Intrinsic.RawBuffer<T>` of `count` slots. The buffer does not record which slots hold a value; the container that owns it keeps that record. Dropping the buffer releases the block but drops no value in it.
 - `rawBufferSlot` selects one slot as an `Intrinsic.Slot<'storage, T>`, which borrows the buffer exclusively until one slot operation consumes it. Each slot operation changes the slot's state: `slotWrite` makes it initialized, `slotTake` and `slotDrop` make it uninitialized, and `slotCopy` and `slotAddress` leave it as it was.
 - `sharedFromAllocation` turns an allocation into an `Intrinsic.SharedCore<T>`: one value and a handle count, behind every `Shared<T>` handle.
+- `erasedFrom` turns an allocation and a value of a concrete type into an `Intrinsic.ErasedStorage<E>`: one owned value behind an erased contract such as `any Shape`, with a tag for its type. `erasedBorrow` and `erasedBorrowMut` reach it as `&E` and `&mut E`.
 
 The types themselves are described under [Types](/docs/intrinsics/types).
 
@@ -731,6 +732,161 @@ pub effect fn main() -> i32 ! OutOfMemoryError {
   return 0
 }
 ```
+
+### `Intrinsic.erasedFrom`
+
+```silk signature
+unsafe fn erasedFrom<E, C>(allocation: Allocation, value: C) -> ErasedStorage<E>
+```
+
+Moves `value` of the concrete type `C` into `allocation` and returns an `ErasedStorage<E>` that owns both, with a tag for `C`. Calls through the storage then dispatch on that tag.
+
+- Unsafe. The allocation must have the layout `Layout.of<C>()`: a size other than the size of `C`, or a smaller alignment, traps with "invalid erased storage layout".
+- `E` is an erased contract: `any I`, optionally joined with `+ Transferable` or `+ Concurrent`. Any other `E` is SEM0261. `C` must be a concrete type that satisfies every part of `E`, or the call is SEM0121.
+- Wrapper: [`AnyBox.make`](/docs/std/mem-any-box#AnyBox.impl.make), which allocates the block from the `Allocator` service.
+
+```silk
+import silk.core.effect { Effect }
+import silk.mem.allocator { Allocator, OutOfMemoryError }
+import silk.mem.layout { Layout }
+
+interface Shape {
+  fn area(self: &Self) -> i32
+  fn grow(self: &mut Self) -> ()
+}
+
+interface Measured {
+  fn area(self: &Self) -> i32
+}
+
+struct Square {
+  side: i32,
+}
+
+impl Shape for Square {
+  fn area(self: &Self) -> i32 {
+    return self.side * self.side
+  }
+  fn grow(self: &mut Self) -> () {
+    self.side = self.side + 1
+  }
+}
+
+pub effect fn main() -> i32 ! OutOfMemoryError {
+  let mut allocator = Allocator.systemAllocatorProvider()
+  let allocation = run Allocator.allocate(Layout.of<Square>())
+    |> Effect.provideMut<Allocator>(&mut allocator)
+  let sendable = unsafe Intrinsic.erasedFrom<any Shape + Intrinsic.Transferable, Square>(move allocation, Square { side: 6 })
+  let mut storage = Intrinsic.erasedNarrow<any Shape + Intrinsic.Transferable, any Shape>(move sendable)
+  Intrinsic.erasedBorrowMut<any Shape>(&mut storage).grow()
+  if Intrinsic.erasedBorrow<any Shape>(&storage).area() != 49 {
+    return 1
+  }
+  return 0
+}
+```
+
+### `Intrinsic.erasedBorrow`
+
+```silk signature
+fn erasedBorrow<E>(storage: &'a ErasedStorage<E>) -> &'a E
+```
+
+Borrows the value in `storage` as a shared erased reference `&E`. Method calls on it dispatch to the concrete type the storage was made with. It does not allocate or copy the value.
+
+- Safe. The reference lives as long as the borrow of `storage`.
+- Wrapper: [`AnyBox.get`](/docs/std/mem-any-box#AnyBox.impl.get).
+
+```silk
+import silk.core.effect { Effect }
+import silk.mem.allocator { Allocator, OutOfMemoryError }
+import silk.mem.layout { Layout }
+
+interface Named {
+  fn code(self: &Self) -> i32
+}
+
+struct Answer {}
+
+impl Named for Answer {
+  fn code(self: &Self) -> i32 {
+    return 42
+  }
+}
+
+pub effect fn main() -> i32 ! OutOfMemoryError {
+  let mut allocator = Allocator.systemAllocatorProvider()
+  let allocation = run Allocator.allocate(Layout.of<Answer>())
+    |> Effect.provideMut<Allocator>(&mut allocator)
+  let storage = unsafe Intrinsic.erasedFrom<any Named, Answer>(move allocation, Answer {})
+  let named: &any Named = Intrinsic.erasedBorrow<any Named>(&storage)
+  if named.code() != 42 {
+    return 1
+  }
+  return 0
+}
+```
+
+### `Intrinsic.erasedBorrowMut`
+
+```silk signature
+fn erasedBorrowMut<E>(storage: &'a mut ErasedStorage<E>) -> &'a mut E
+```
+
+Borrows the value in `storage` as an exclusive erased reference `&mut E`, so interface methods that take `&mut Self` change the stored value in place.
+
+- Safe. The reference lives as long as the exclusive borrow of `storage`.
+- Wrapper: [`AnyBox.getMut`](/docs/std/mem-any-box#AnyBox.impl.getMut).
+
+```silk
+import silk.core.effect { Effect }
+import silk.mem.allocator { Allocator, OutOfMemoryError }
+import silk.mem.layout { Layout }
+
+interface Counter {
+  fn bump(self: &mut Self) -> ()
+  fn count(self: &Self) -> i32
+}
+
+struct Clicks {
+  total: i32,
+}
+
+impl Counter for Clicks {
+  fn bump(self: &mut Self) -> () {
+    self.total = self.total + 1
+  }
+  fn count(self: &Self) -> i32 {
+    return self.total
+  }
+}
+
+pub effect fn main() -> i32 ! OutOfMemoryError {
+  let mut allocator = Allocator.systemAllocatorProvider()
+  let allocation = run Allocator.allocate(Layout.of<Clicks>())
+    |> Effect.provideMut<Allocator>(&mut allocator)
+  let mut storage = unsafe Intrinsic.erasedFrom<any Counter, Clicks>(move allocation, Clicks { total: 40 })
+  Intrinsic.erasedBorrowMut<any Counter>(&mut storage).bump()
+  Intrinsic.erasedBorrowMut<any Counter>(&mut storage).bump()
+  if Intrinsic.erasedBorrow<any Counter>(&storage).count() != 42 {
+    return 1
+  }
+  return 0
+}
+```
+
+### `Intrinsic.erasedNarrow`
+
+```silk signature
+fn erasedNarrow<From, To>(storage: ErasedStorage<From>) -> ErasedStorage<To>
+```
+
+Changes the contract of `storage` from `From` to `To` and keeps its tag and its allocation, so the value does not move. Use it to drop a requirement, for example from `any Shape + Transferable` to `any Shape`.
+
+- Safe. Both contracts must be erased, or the call is SEM0261. Everything `To` requires must already be required by `From`; a requirement that `From` does not give is SEM0121.
+- Wrapper: [`AnyBox.narrow`](/docs/std/mem-any-box#AnyBox.impl.narrow).
+
+The example under [`erasedFrom`](#intrinsicerasedfrom) narrows `any Shape + Intrinsic.Transferable` to `any Shape`.
 
 ### `Intrinsic.sliceView`
 
