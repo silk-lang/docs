@@ -233,8 +233,6 @@ silk: cannot run the C compiler /nope/clang (from SILK_CLANG); set SILK_CLANG or
 Failed hello in 0.18s
 ```
 
-A `silk check` that a check server answers prints only the heading and the final line; see **The check server** in the Command-line reference.
-
 A build that is refused before any module is checked, such as an `exports` entry that names no module, still gets a `load` row, then the message:
 
 ```

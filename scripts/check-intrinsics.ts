@@ -388,7 +388,6 @@ const runExample = (
           ? ['test', '--progress', 'never']
           : [
               'check',
-              '--no-server',
               '--progress',
               'never',
               ...(example.target === undefined

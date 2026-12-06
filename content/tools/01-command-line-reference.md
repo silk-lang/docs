@@ -139,7 +139,7 @@ See **Dependencies** in Projects and packages.
 ## check
 
 ```
-silk check [project options] [--progress <mode>] [--quiet] [--timings] [--json] [--no-server] [--replay <script> [--differential]]
+silk check [project options] [--progress <mode>] [--quiet] [--timings] [--json] [--replay <script> [--differential]]
 ```
 
 Analyzes every planned target without generating code. Each target prints a heading, a row per phase and a final line, on standard error. See **Diagnostics and silk check**.
@@ -167,25 +167,6 @@ That is `silk check --target host --target wasm32-wasip1` on the program `silk i
 | `--json` | Write each diagnostic as one JSON object per line, with no progress output |
 | `--replay <script>` | Apply the edits in a TOML script in memory and print the incremental checker's counters for each step, on standard output |
 | `--differential` | With `--replay`, also check each step from scratch and exit 1 if the results differ |
-| `--no-server` | Check in this process only, without asking a check server or leaving one behind |
-
-### The check server
-
-On Linux (GNU) and macOS, the last check of a `silk check` run that checks one package leaves a copy of itself behind, a check server. It keeps everything that check loaded and listens on a Unix socket in `$XDG_RUNTIME_DIR`, or in `/tmp/silk-<uid>` when that is not set. The socket is named after what the check depends on besides the sources: the compiler, the manifest, the build options, the standard library and the output options. The next `silk check` of the same project asks the server first. The server rereads the files that changed, rechecks only what the edit reaches and answers with the diagnostics and the exit status, usually in a few hundredths of a second. A served check prints no phase rows:
-
-```
-$ silk check
-Checking hello (x86_64-unknown-linux-gnu)
-  load      166 modules, 1 in package         0.03s
-  check     2 modules                         0.10s
-  borrow    237 bodies                        0.00s
-Finished hello in 0.13s
-$ silk check
-Checking hello (x86_64-unknown-linux-gnu)
-Finished hello in 0.00s
-```
-
-A changed manifest, or a file added to or removed from the package, makes the server decline and exit; that check runs by itself and leaves a new server. A server exits after 15 minutes with no check, and sooner when its project is removed or reshaped. A workspace check (`--workspace`, or several members) leaves no server. Other hosts never start one. `--no-server` checks in the process alone, which is what to use when comparing timings or when memory is short.
 
 ## build
 
