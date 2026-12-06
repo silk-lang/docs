@@ -16,7 +16,7 @@ One owner of a block of raw memory, its `Layout`, and the way to release it. Dro
 
 - Affine: not `Copy`. `Transferable` and `Concurrent`.
 - Made by [`systemAllocationAcquire`](/docs/intrinsics/memory-and-storage#intrinsicsystemallocationacquire) and [`allocationAdopt`](/docs/intrinsics/memory-and-storage#intrinsicallocationadopt); the `Allocator` service returns one from [`Allocator.allocate`](/docs/std/mem-allocator#Allocator.allocate).
-- Consumed by [`rawBufferFrom`](/docs/intrinsics/memory-and-storage#intrinsicrawbufferfrom), [`sharedFromAllocation`](/docs/intrinsics/memory-and-storage#intrinsicsharedfromallocation) and [`executionFromAllocation`](/docs/intrinsics/effects-and-execution#intrinsicexecutionfromallocation).
+- Consumed by [`rawBufferFrom`](/docs/intrinsics/memory-and-storage#intrinsicrawbufferfrom), [`sharedFromAllocation`](/docs/intrinsics/memory-and-storage#intrinsicsharedfromallocation), [`erasedFrom`](/docs/intrinsics/memory-and-storage#intrinsicerasedfrom) and [`executionFromAllocation`](/docs/intrinsics/effects-and-execution#intrinsicexecutionfromallocation).
 
 ### `Intrinsic.RawBuffer`
 
@@ -53,6 +53,19 @@ One handle to a value shared by several handles in one thread: the value, a hand
 - Affine. Neither `Transferable` nor `Concurrent`: the count is not atomic.
 - Operations: [`sharedLayout`](/docs/intrinsics/memory-and-storage#intrinsicsharedlayout), [`sharedFromAllocation`](/docs/intrinsics/memory-and-storage#intrinsicsharedfromallocation), [`sharedClone`](/docs/intrinsics/memory-and-storage#intrinsicsharedclone) and [`sharedWithMut`](/docs/intrinsics/memory-and-storage#intrinsicsharedwithmut).
 - Wrapper: [`Shared`](/docs/std/mem-shared#Shared) in `silk/mem/shared`.
+
+### `Intrinsic.ErasedStorage`
+
+```silk signature
+type ErasedStorage<E>
+```
+
+One owned value of some concrete type behind the erased contract `E`, such as `any Shape` or `any Task + Transferable`: an allocation that holds the value and a tag for its concrete type. Dropping it runs the concrete type's cleanup, then releases the allocation.
+
+- `E` must be an erased contract; `ErasedStorage<i32>` is SEM0261.
+- Affine: never `Copy`. `Transferable` when `E` includes `+ Transferable`, and `Concurrent` when `E` includes `+ Concurrent`.
+- Made by [`erasedFrom`](/docs/intrinsics/memory-and-storage#intrinsicerasedfrom). Operations: [`erasedBorrow`](/docs/intrinsics/memory-and-storage#intrinsicerasedborrow), [`erasedBorrowMut`](/docs/intrinsics/memory-and-storage#intrinsicerasedborrowmut) and [`erasedNarrow`](/docs/intrinsics/memory-and-storage#intrinsicerasednarrow).
+- Wrapper: [`AnyBox`](/docs/std/mem-any-box#AnyBox) in `silk/mem/any_box`.
 
 ### `Intrinsic.StorageFailure`
 

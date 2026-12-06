@@ -904,6 +904,69 @@ pub fn main() -> i32 {
 }
 ```
 
+### `Intrinsic.<float>Abs`
+
+```silk signature
+fn <float>Abs(value: T) -> T
+```
+
+Returns the magnitude of `value` by clearing its sign bit, so `-0.0` gives `0.0` and a negative infinity gives a positive one. A NaN gives the canonical quiet NaN.
+
+- Wrappers: [`f32.abs`](/docs/std/num-f32#abs) and [`f64.abs`](/docs/std/num-f64#abs).
+
+```silk
+pub fn main() -> i32 {
+  if Intrinsic.f64Abs(-2.5) != 2.5 || Intrinsic.f64IsSignNegative(Intrinsic.f64Abs(-0.0)) {
+    return 1
+  }
+  return 0
+}
+```
+
+### `Intrinsic.<float>Min`
+
+```silk signature
+fn <float>Min(left: T, right: T) -> T
+```
+
+Returns the lesser of `left` and `right`. It is IEEE 754 `minimum`: `-0.0` is less than `0.0`, and a NaN in either operand gives the canonical quiet NaN.
+
+- Wrappers: [`f32.min`](/docs/std/num-f32#min) and [`f64.min`](/docs/std/num-f64#min).
+
+```silk
+pub fn main() -> i32 {
+  if Intrinsic.f32Min(1.0, -3.0) != -3.0 || !Intrinsic.f64IsSignNegative(Intrinsic.f64Min(0.0, -0.0)) {
+    return 1
+  }
+  if !Intrinsic.f64IsNaN(Intrinsic.f64Min(1.0, 0.0 / 0.0)) {
+    return 2
+  }
+  return 0
+}
+```
+
+### `Intrinsic.<float>Max`
+
+```silk signature
+fn <float>Max(left: T, right: T) -> T
+```
+
+Returns the greater of `left` and `right`. It is IEEE 754 `maximum`: `0.0` is greater than `-0.0`, and a NaN in either operand gives the canonical quiet NaN.
+
+- Wrappers: [`f32.max`](/docs/std/num-f32#max) and [`f64.max`](/docs/std/num-f64#max).
+
+```silk
+pub fn main() -> i32 {
+  if Intrinsic.f64Max(1.0, 4.0) != 4.0 || Intrinsic.f64IsSignNegative(Intrinsic.f64Max(-0.0, 0.0)) {
+    return 1
+  }
+  if !Intrinsic.f32IsNaN(Intrinsic.f32Max(0.0 / 0.0, 1.0)) {
+    return 2
+  }
+  return 0
+}
+```
+
 ### `Intrinsic.boolNot`
 
 ```silk signature

@@ -736,6 +736,40 @@ pub fn main() -> i32 {
 }
 ```
 
+### `Intrinsic.reflectTypeId`
+
+```silk signature
+static fn reflectTypeId<Owner>(descriptor: Type<Owner>) -> [u64; 2]
+```
+
+Returns a 128-bit identity of the type `Owner` as two words. Equal types give equal words, in every module of the program.
+
+- Two nominal types with the same name in different modules get different identities, and so do different type arguments or the same arguments in a different order: `Pair<i32, bool>` is not `Pair<bool, i32>`.
+- Lifetimes are erased, so `&'a T` and `&'static T` share an identity.
+- `Owner` must be a concrete type. A type parameter that is still open when the call is evaluated is refused.
+- Wrapper: [`Reflect.typeId`](/docs/std/core-reflect#Reflect.impl.typeId), which returns a `TypeId`.
+
+```silk
+struct Pair<A, B> {
+  pub a: A,
+  pub b: B,
+}
+
+const pairId: [u64; 2] = Intrinsic.reflectTypeId<Pair<i32, bool>>(Intrinsic.reflectType<Pair<i32, bool>>())
+const sameId: [u64; 2] = Intrinsic.reflectTypeId<Pair<i32, bool>>(Intrinsic.reflectType<Pair<i32, bool>>())
+const swappedId: [u64; 2] = Intrinsic.reflectTypeId<Pair<bool, i32>>(Intrinsic.reflectType<Pair<bool, i32>>())
+
+pub fn main() -> i32 {
+  if pairId[0] != sameId[0] || pairId[1] != sameId[1] {
+    return 1
+  }
+  if pairId[0] == swappedId[0] && pairId[1] == swappedId[1] {
+    return 2
+  }
+  return 0
+}
+```
+
 ### `Intrinsic.reflectFields`
 
 ```silk signature
