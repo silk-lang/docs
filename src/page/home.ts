@@ -2134,41 +2134,11 @@ const crossCompile = (h: HtmlBuilder<Message>): Html =>
                   h.p(
                     [
                       h.Class(
-                        'text-[6rem] leading-[0.95] font-extrabold tracking-display md:text-[7.5rem]',
-                      ),
-                    ],
-                    [h.span([h.Class('text-signal')], ['<']), '1 s'],
-                  ),
-                  h.p(
-                    [
-                      h.Class(
-                        'text-xl leading-[1.35] font-semibold tracking-tight md:text-[1.375rem]',
-                      ),
-                    ],
-                    [
-                      'to rebuild after a typical edit to the 365k‑line Silk compiler',
-                      h.span([h.Class('text-signal')], ['*']),
-                    ],
-                  ),
-                  h.p(
-                    [
-                      h.Class(
                         'pt-2 text-base leading-[1.55] text-body md:text-lg',
                       ),
                     ],
                     [
                       'Compile speed is a core value, not an optimization pass. Every new feature is weighed by what it costs the rebuild, because a slow loop is a slow loop for people and agents alike.',
-                    ],
-                  ),
-                  h.p(
-                    [
-                      h.Class(
-                        'pt-1 font-mono text-xs leading-[1.5] text-muted',
-                      ),
-                    ],
-                    [
-                      h.span([h.Class('text-signal')], ['* ']),
-                      'Measured on a 16-inch MacBook Pro (2021) with an Apple M1 Max and 32 GB of memory.',
                     ],
                   ),
                 ],
