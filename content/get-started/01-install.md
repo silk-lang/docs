@@ -144,6 +144,27 @@ silk --version
 silk v0.1.0
 ```
 
+## Homebrew and mise
+
+On macOS and Linux, Homebrew installs Silk from the silk-lang tap:
+
+```sh
+brew install silk-lang/tap/silk
+```
+
+The formula follows new releases within a few hours and uses the release's own LLVM, as the script does. `brew upgrade silk` moves to the newest one.
+
+With mise, use its GitHub backend:
+
+```toml
+[tools."github:silk-lang/silk"]
+version = "latest"
+strip_components = 1
+bin_path = "bin"
+```
+
+Until a stable release exists, add `prerelease = true` so mise sees dev releases. On Windows, see **Scoop and mise** below.
+
 ## Verify the signature
 
 Each release archive is signed with minisign. Install `minisign` (from your package manager) before you run the script, and the script checks the signature for you:
