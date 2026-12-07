@@ -15,7 +15,7 @@ Along the way it covers trust sources and snapshots, certificate path validation
 
 Before writing code, it helps to know the limits, because they shape what you can build:
 
-- **Client side only.** There is a TLS client and no TLS server. A Silk program can connect to an HTTPS server but cannot accept TLS connections itself. To serve HTTPS today, put a TLS-terminating proxy in front of a plain HTTP server built with `silk/http/server`.
+- **This guide is about the client.** The server side is `silk/tls/server`. To serve HTTPS, load a certificate chain and key with `TlsServerConfig.fromPem` and call `Server.serveTls` from `silk/http/serve`, which runs on Linux with GNU libc. Elsewhere, put a TLS-terminating proxy in front of a plain HTTP server built with `silk/http/server`.
 - **TLS 1.3 only.** The client offers TLS 1.3 and nothing older. It supports the three TLS 1.3 cipher suites (`TLS_AES_128_GCM_SHA256`, `TLS_AES_256_GCM_SHA384`, `TLS_CHACHA20_POLY1305_SHA256`) and two key-exchange groups (X25519 and P-256). A server that only speaks TLS 1.2 fails the handshake.
 - **Three server signature schemes.** The server must prove its key with ECDSA P-256 and SHA-256, ECDSA P-384 and SHA-384, or RSA-PSS with SHA-256. So a server certificate's key can be EC P-256, EC P-384 or RSA; a server with only an Ed25519 key fails the handshake.
 - **Names come from subjectAltName only.** A certificate must list the host in its subjectAltName extension, as a DNS name or an IP address. The common name (CN) is never consulted, which matches what browsers do.

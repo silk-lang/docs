@@ -699,7 +699,7 @@ cannot listen on 127.0.0.1:18413
 
 The server handles one connection at a time. Requests run in order, each one loads `tasks.txt` in full, and a slow client makes the next one wait. That keeps the board consistent with no locking at all, and it is plenty for a personal tool.
 
-It also speaks plain HTTP. The standard library's TLS support is client-side only (`silk/tls/client` and `silk/tls/connection`), so a Silk program can call an HTTPS service but cannot yet serve one. Keep the server on 127.0.0.1. If it must be reachable from elsewhere, put a TLS-terminating proxy in front of it.
+It also speaks plain HTTP: `silk/http/server` has no TLS. To serve HTTPS from Silk, `Server.serveTls` in `silk/http/serve` runs a handler over TLS 1.3 from `silk/tls/server`, with a certificate chain and key loaded by `TlsServerConfig.fromPem`; it runs on Linux with GNU libc. Otherwise keep the server on 127.0.0.1, and if it must be reachable from elsewhere, put a TLS-terminating proxy in front of it.
 
 ## Summary
 
