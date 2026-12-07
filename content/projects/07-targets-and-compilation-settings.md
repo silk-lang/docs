@@ -75,7 +75,8 @@ Everything about how a program is compiled, beyond what `--target`, `--optimizat
 | `codegenUnits` | 1 to 256: how many units an optimized executable splits into. More units can shorten the build of a large program; one unit gives LLVM the widest scope. Measure before changing it. |
 | `threading` | `multi` on `wasm32-unknown-unknown` builds with atomics and a shared memory. Refused elsewhere. |
 | `maxMemory`, `stackSize` | WebAssembly limits, in bytes: the most linear memory the module may grow to, a multiple of 64 KiB and at most 4 GiB, and the stack size. |
-| `safety`, `unwind`, `sanitizers` | Valid values the compiler cannot build yet: `unchecked`, `native` and any sanitizer are refused rather than ignored. |
+| `safety` | `checked`, the default, traps when integer `+`, `-`, `*` or negation overflows. `unchecked` makes those four wrap instead; division, conversions and indexing still check. |
+| `unwind`, `sanitizers` | Valid values the compiler cannot build yet: `native` and any sanitizer are refused rather than ignored. |
 | `platform`, `windows`, `macos`, `wasm` | Platform supplies and artifact-specific settings, such as a WebAssembly module's imported memory or reactor mode. |
 | `emit` | The final artifact or an intermediate stage. See **Build outputs and native linking**. |
 
@@ -128,7 +129,7 @@ error: cannot resolve the compilation definition: silk: invalid compilation sett
 | `libc` not valid for the target, such as `system` on Linux | `libc` |
 | `deployment` on a target that is not macOS | `deployment` |
 | `threading` `multi` on a native target | `threading` |
-| `safety` `unchecked`, `unwind` `native`, any sanitizer | `safety`, `unwind`, `sanitizers` |
+| `unwind` `native`, any sanitizer | `unwind`, `sanitizers` |
 | `backend` `direct` on a native target | `backend = "direct" builds WebAssembly targets only; choose a wasm target, such as wasm32-wasip1, or backend = "llvm"` |
 
 Without a composition, `libc` `none` finds no runtime in the std lib catalog: `the build selects no single runtime (ARTIFACT-001)`. The guide **No-libc Linux and WebAssembly** builds one program for raw Linux, bare WebAssembly and WASI.
