@@ -70,37 +70,19 @@ export const LIMITS = {
   padding: { min: 0, max: 200 },
 }
 
-const SAMPLE = `//! Counts the open tasks and logs how many are left.
-import silk.core.effect { Effect }
-import silk.io.logger { Logger }
-import silk.io.logger_native { StdoutLogger }
-import silk.mem.allocator { OutOfMemoryError }
-
-fn countOpen(finished: &[bool]) -> i32 {
-  let mut open = 0
-  let mut index: usize = 0
-  while index < finished.length {
-    if !finished[index] {
-      open = open + 1
-    }
-    index = index + 1
-  }
-  return open
+const SAMPLE = `fn twice(n: i32) -> i32 {
+  return n * 2
 }
 
-pub effect fn main() -> ()
-  ! OutOfMemoryError {
-  let logger = run StdoutLogger.shared()
-  let open = countOpen(&[true, false, false])
-  //  ^?
-  run Effect.log("{} left\\n", &.(open)) |> Effect.provideAmbient<Logger>(&logger)
+fn main() -> i32 {
+  return twice(21) - 42
 }
 `
 
 export const initialModel: Model = {
   settings: {
     code: SAMPLE,
-    fileName: 'tasks.silk',
+    fileName: 'main.silk',
     width: 960,
     padding: 64,
     background: '#009689',

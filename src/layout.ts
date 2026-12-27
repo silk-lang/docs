@@ -109,7 +109,6 @@ const navLinks = (
   navLink('Tour', TOUR_PATH, false, h),
   navLink('Book', BOOK_PATH, false, h),
   navLink('Docs', docsRouter(), current === 'Docs', h),
-  navLink('Playground', playgroundRouter(), current === 'Playground', h),
   navLink('Releases', releasesRouter(), current === 'Releases', h),
   h.a(
     [
@@ -233,7 +232,7 @@ export const siteFooter = <Message>(h: HtmlBuilder<Message>): Html =>
               footerLink('Tour', TOUR_PATH, h),
               footerLink('Book', BOOK_PATH, h),
               footerLink(
-                'Std reference',
+                'Standard library',
                 docPageRouter({ directory: 'std', slug: 'overview' }),
                 h,
               ),
@@ -242,7 +241,7 @@ export const siteFooter = <Message>(h: HtmlBuilder<Message>): Html =>
                 docPageRouter({ directory: 'guides', slug: 'overview' }),
                 h,
               ),
-              footerLink('Playground', playgroundRouter(), h),
+              footerLink('Legacy playground', playgroundRouter(), h),
               footerLink('Code image', snippetRouter(), h),
               footerLink('Releases', releasesRouter(), h),
               footerLink('GitHub', GITHUB_URL, h),

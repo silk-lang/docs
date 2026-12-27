@@ -30,7 +30,7 @@ export const sourcePages = (): ReadonlyArray<SourcePage> => {
         key,
         title: page.title,
         groupTitle: group?.title ?? '',
-        isReference: page.directory === 'std',
+        isReference: false,
         document: parseMarkdown(readFileSync(path, 'utf8'), {
           islands: islandAttributes,
         }),

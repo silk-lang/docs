@@ -1,3 +1,2 @@
-# Markdown content is kept as written: spec/ and std/ are synced byte for byte
-# from silk-lang/silk by scripts/sync-silk-docs.ts, the rest is hand-written.
+# The Markdown examples use Silk formatting and fence metadata.
 content/

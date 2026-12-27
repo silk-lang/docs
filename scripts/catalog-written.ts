@@ -4,7 +4,7 @@
 //   pnpm catalog
 //
 // Each section is a folder in content/, and each page is a markdown file whose
-// name starts with its position: content/book/04-ownership.md is the fourth
+// name starts with its position: content/book/02-ownership.md is the second
 // chapter of the book and lives at /docs/book/ownership. The page title is the
 // file's H1, except 00-overview.md, which is the section's "Overview". Every
 // file is parsed here too, so markdown the site cannot render fails the run.
@@ -21,18 +21,17 @@ const docsRoot = resolve(import.meta.dirname, '..')
 
 // SECTIONS
 
-// The sidebar order of the hand-written sections. The synced standard library
-// group follows them.
+// The sidebar order of the documentation sections.
 export const sections: ReadonlyArray<
   Readonly<{ directory: string; title: string }>
 > = [
   { directory: 'get-started', title: 'Get started' },
   { directory: 'book', title: 'The Silk book' },
   { directory: 'reference', title: 'Language reference' },
-  { directory: 'intrinsics', title: 'Intrinsics' },
   { directory: 'projects', title: 'Projects and packages' },
   { directory: 'tools', title: 'Tools' },
   { directory: 'guides', title: 'Guides' },
+  { directory: 'std', title: 'Standard library' },
   { directory: 'appendix', title: 'Appendix' },
 ]
 
@@ -59,8 +58,7 @@ const pageTitle = (sourcePath: string, slug: string, markdown: string) => {
 }
 
 // The pages of one section, from the markdown files of content/ keyed by
-// path (content/book/04-ownership.md). The deploy also runs this over older
-// trees of this repository from git, for the archived versions of the docs.
+// path (content/book/02-ownership.md).
 export const sectionPages = (
   files: ReadonlyMap<string, string>,
   directory: string,

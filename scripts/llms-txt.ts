@@ -24,9 +24,9 @@ import {
 import { CONTENT_DIR, contentFiles, markdownFiles } from './content-files.ts'
 
 const SUMMARY =
-  'Silk is a systems language where effects, failures, and dependencies compose, and ownership keeps every resource explicit.'
+  'Silk is a systems language with checked borrows, lazy effects, direct C imports and incremental builds.'
 
-// Generated reference groups go under "Optional", which the format reserves
+// Standard library guides go under "Optional", which the format reserves
 // for links a reader can skip when context is short.
 const OPTIONAL_GROUPS = new Set(['std'])
 
@@ -126,7 +126,7 @@ const index = (pages: ReadonlyArray<SourcePage>): string => {
     '',
     `> ${SUMMARY}`,
     '',
-    `Each link is the markdown of one page of the Silk documentation. [llms-full.txt](${baseUrl()}/llms-full.txt) has every page in one file. Optional lists the standard library reference, one page per module.`,
+    `Each link is the markdown of one page of the Silk documentation. [llms-full.txt](${baseUrl()}/llms-full.txt) has every page in one file. Optional lists the standard library guides.`,
     '',
     ...required,
     ...optional,

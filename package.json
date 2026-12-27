@@ -5,19 +5,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:demos": "silk build --manifest-path demos/fibers/silk.toml --target wasm32-unknown-unknown --release && cp demos/fibers/build/wasm32-unknown-unknown/release/fibers.wasm src/demo/fibers.wasm",
-    "check:intrinsics": "node scripts/check-intrinsics.ts",
-    "check:examples": "! silk check --manifest-path demos/playground/silk.toml --target wasm32-wasip1 2>&1 | grep -E 'warning|error'",
     "preview": "vite preview --outDir dist/client",
     "typecheck": "tsc --noEmit",
     "format": "oxfmt",
     "test": "vitest run",
     "lint": "oxlint src && effect-tsgo patch --no-typescript --oxlint && oxlint --config .oxlintrc.effect.json --deny-warnings src",
-    "sync-docs": "node scripts/sync-silk-docs.ts",
     "catalog": "node scripts/catalog-written.ts",
     "annotate": "node scripts/annotate.ts",
     "build:site": "vite build && cp dist/client/404/index.html dist/client/404.html",
-    "deploy": "alchemy deploy --stage prod --yes"
+    "deploy": "alchemy deploy --stage prod --yes",
+    "check:examples": "node scripts/check-examples.ts"
   },
   "dependencies": {
     "@effect/platform-browser": "4.0.0",

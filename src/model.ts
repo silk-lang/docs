@@ -3,7 +3,7 @@ import { defineTaggedUnion } from 'foldkit/schema'
 
 import * as Markdown from '@foldkit/markdown'
 
-import { DemoTopic, FibersRun, InstallMethod } from './landing'
+import { InstallMethod } from './landing'
 import * as Playground from './playground'
 import { AppRoute } from './route'
 import * as Search from './search'
@@ -42,8 +42,6 @@ export const Model = Schema.Struct({
   versionCatalogs: Schema.HashMap(Schema.String, CatalogState),
   search: Search.Model,
   installMethod: InstallMethod,
-  demoTopic: DemoTopic,
-  fibersRun: FibersRun,
   playground: Playground.Model,
   snippet: Snippet.Model,
 })

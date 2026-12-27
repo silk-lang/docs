@@ -30,41 +30,22 @@ jobs:
       - run: pnpm test
       - run: pnpm build
         env:
-          # Raises the GitHub API rate limit for the releases page.
+          # Raises the GitHub API rate limit for the legacy playground.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Every Intrinsic member has an entry in content/intrinsics, and every
-  # example there runs, with the newest silk release and its source.
-  intrinsics:
+  examples:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - id: newest
-        # Include compiler prereleases, excluding LLVM bundles and bootstrap seeds.
+          node-version: 24
+      - name: Install the latest development build
         run: |
-          tag=$(gh api 'repos/silk-lang/silk/releases?per_page=100' --jq '[.[] | select(.draft == false and (.tag_name | test("^v[0-9]")))] | .[0].tag_name')
-          test -n "$tag" && test "$tag" != null
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/checkout@v4
-        with:
-          repository: silk-lang/silk
-          ref: ${{ steps.newest.outputs.tag }}
-          path: .silk
-          sparse-checkout: |
-            compiler/src/semantic
-            stdlib/intrinsic
-            reference/stdlib
-      - name: Install the release
-        run: |
-          gh release download "$TAG" -R silk-lang/silk -p 'silk-*-x86_64-unknown-linux-gnu.tar.gz' -D "$RUNNER_TEMP"
-          tar -xzf "$RUNNER_TEMP"/silk-*-x86_64-unknown-linux-gnu.tar.gz -C "$RUNNER_TEMP"
-          echo "$(ls -d "$RUNNER_TEMP"/silk-*-x86_64-unknown-linux-gnu)/bin" >> "$GITHUB_PATH"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.newest.outputs.tag }}
-      - run: node scripts/check-intrinsics.ts .silk --run
+          curl -fsSL https://releases.silklang.org/install.sh | sh -s -- --latest
+          echo "$HOME/.silk/bin" >> "$GITHUB_PATH"
+      - run: node scripts/check-examples.ts

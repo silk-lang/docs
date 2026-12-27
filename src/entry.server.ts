@@ -152,25 +152,25 @@ const metaForRoute = (route: AppRoute, flags: Flags): PageMeta =>
     Playground: () => ({
       path: '/playground',
       description:
-        'Write Silk and run it in your browser. The compiler runs on the page as WebAssembly, with no server.',
+        'Run examples from the previous version of Silk in your browser.',
       card: Og.playgroundCard,
     }),
     Snippet: () => ({
       path: '/snippet',
       description:
-        'Paste Silk code and download it as an image, with errors and types from the language server.',
+        'Download a PNG of your code. Optional annotations use the legacy playground compiler.',
       card: Og.playgroundCard,
     }),
     Releases: () => ({
       path: '/releases',
       description:
-        'Prebuilt Silk toolchains for macOS and Linux, newest first, with the notes for every release.',
+        'Prebuilt Silk toolchains for macOS and Linux, with SHA-256 checksums and source links.',
       card: Og.releasesCard,
     }),
     Versions: () => ({
       path: '/v',
       description:
-        'The Silk docs as they were for every release, with the standard library reference of each one.',
+        'Archived standard library references for earlier versions of Silk.',
       card: Og.docsCard,
     }),
     // Archived pages are not prerendered; the client renders them.

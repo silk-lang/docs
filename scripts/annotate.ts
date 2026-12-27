@@ -13,12 +13,13 @@
 import { Option } from 'effect'
 import {
   type ChildProcessWithoutNullStreams,
-  execFileSync,
   spawn,
+  execFileSync,
 } from 'node:child_process'
 import {
   mkdtempSync,
   mkdirSync,
+  realpathSync,
   readFileSync,
   readdirSync,
   rmSync,
@@ -26,7 +27,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, relative, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 
 import { type Block, type MarkdownDocument } from '@foldkit/markdown'
 
@@ -192,12 +193,8 @@ const toJson = (value: unknown): Json =>
         : null
 
 const installedVersion = (): string => {
-  const output = execFileSync('silk', ['--version'], { encoding: 'utf8' })
-  const version = /v?(\d+\.\d+\.\d+\S*)/.exec(output)?.[1]
-  if (version === undefined) {
-    throw new Error(`Cannot read the Silk version from: ${output}`)
-  }
-  return version
+  const compiler = execFileSync('which', ['silk'], { encoding: 'utf8' }).trim()
+  return basename(dirname(dirname(realpathSync(compiler))))
 }
 
 const annotateAll = async (): Promise<void> => {
@@ -205,10 +202,7 @@ const annotateAll = async (): Promise<void> => {
   const silkVersion = installedVersion()
   const root = mkdtempSync(join(tmpdir(), 'silk-annotate-'))
   mkdirSync(join(root, 'src'))
-  writeFileSync(
-    join(root, 'silk.toml'),
-    `[package]\nname = "annotate"\nversion = "0.1.0"\nsilk-version = "${silkVersion}"\n`,
-  )
+  writeFileSync(join(root, 'silk.toml'), `[package]\nname = "annotate"\n`)
   writeFileSync(join(root, 'src/main.silk'), '')
   const server = startServer(root)
   const uri = `file://${join(root, 'src/main.silk')}`

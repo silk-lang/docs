@@ -1,14 +1,41 @@
-# Silk: Tools
+# Command-line guide
 
-## Overview
+Run `silk` from a project directory for everyday work. To see the installed compiler's options, run `silk --help`.
 
-The `silk` command does more than compile. This section covers the tools around the compiler: how to run them, test and format code, read errors, document a package, version it, and debug a program.
+## Project commands
 
-- **Command-line reference**: every `silk` command and option, the environment variables it reads, and its exit statuses.
-- **Testing**: write test functions and run them with `silk test`, with filters, targets and workspaces.
-- **Formatting**: rewrite source in the standard layout with `silk format`, and enforce it in CI with `--check`.
-- **Diagnostics and silk check**: read a compiler error and the progress rows, what the code families mean, find slow modules, and get diagnostics as JSON.
-- **Writing documentation**: doc comments, the standard headings, links to declarations, and examples.
-- **Doc tests and reference generation**: extract documentation with `silk doc`, check its examples with `silk doctest`, and generate the std lib reference.
-- **Changesets and releases**: record changes, choose versions, write the changelog and publish notes with `silk change`.
-- **Debugging**: read trap reports and unhandled errors on native targets, WASI and JavaScript hosts, run a program under LLDB with `silk debug`, and write WASI core dumps.
+| Command | Use it to |
+| --- | --- |
+| `silk init hello` | [Create a runnable project](/docs/projects/overview) |
+| `silk build` | Compile the default target and print the output path |
+| `silk run -- arg` | Build, then pass `arg` to the program |
+| `silk test` | [Run tests](/docs/tools/testing) and reuse valid results |
+| `silk verify` | [Check contracts](/docs/tools/verification) across project targets |
+| `silk task --list` | List [custom tasks](/docs/projects/tasks) |
+| `silk task release` | Run a task named `release` if the project defines it |
+| `silk plan > request.json` | Save a [build request](/docs/projects/build-plans) |
+| `silk compile request.json` | Compile from that request using the files on disk |
+| `silk graph build --all` | Inspect [workspace jobs](/docs/projects/workspaces) without running them |
+
+For a named target, add `--target name`. In a workspace, add `-m member` to choose a project. Put runner options before a custom task's name. For example, `silk task -m app release` runs `release` in member `app`.
+
+## Files and editors
+
+| Command | Use it to |
+| --- | --- |
+| `silk -o hello hello.silk` | [Compile a file](/docs/tools/compiler) directly |
+| `silk cc -o hello hello.c` | Compile C source |
+| `silk fmt src` | [Format source files](/docs/tools/editor) in place |
+| `silk fmt --check src` | Check formatting without editing files |
+| `silk lsp` | Start the language server over standard input and output |
+
+## A short CI check
+
+```sh
+silk fmt --check src
+silk build --progress=plain
+silk test --progress=plain
+silk verify
+```
+
+These check different things. The build checks the selected program, tests exercise examples and verification checks only code reached by contracts. Read the verification summary even on success. A project with no contracts also exits successfully.

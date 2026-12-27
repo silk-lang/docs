@@ -1,5 +1,5 @@
 // The markdown files under content/, keyed by the page they back. The keys are
-// the ones src/docs/content.ts derives: content/book/04-ownership.md is the
+// the ones src/docs/content.ts derives: content/book/02-ownership.md is the
 // page book/ownership.
 
 import { readdirSync } from 'node:fs'

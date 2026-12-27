@@ -1,54 +1,20 @@
-import type { Release } from './release'
+import { toReleases } from '../../scripts/releases.ts'
 
-// Stands in for the GitHub data in tests, and in builds with
-// SILK_RELEASES=fixture when GitHub is out of reach.
-
-const download = (
-  version: string,
-  os: string,
-  arch: string,
-  target: string,
-  size: number,
-  extension = 'tar.gz',
-) => {
-  const fileName = `silk-${version}-${target}.${extension}`
-  const url = `https://github.com/silk-lang/silk/releases/download/v${encodeURIComponent(version)}/${encodeURIComponent(fileName)}`
-  return {
-    os,
-    arch,
-    target,
-    fileName,
-    url,
-    size,
-    sha256: null,
-    signatureUrl: `${url}.minisig`,
-  }
-}
-
-const release = (version: string, publishedAt: string): Release => ({
-  version,
-  tag: `v${version}`,
-  isPrerelease: true,
-  publishedAt,
-  notesUrl: `https://github.com/silk-lang/silk/releases/tag/v${encodeURIComponent(version)}`,
-  downloads: [
-    download(version, 'macOS', 'aarch64', 'aarch64-apple-darwin', 6572578),
-    download(version, 'Linux', 'x86_64', 'x86_64-unknown-linux-gnu', 5847373),
-    download(version, 'Linux', 'aarch64', 'aarch64-unknown-linux-gnu', 5993603),
-    download(
-      version,
-      'Windows',
-      'x86_64',
-      'x86_64-pc-windows-msvc',
-      6214656,
-      'zip',
-    ),
-  ],
+export default toReleases({
+  latest: '13210-f55904ea3859',
+  pinned: '11966-ba5700315b13',
+  releases: {
+    '11966-ba5700315b13': {
+      'linux-x86_64':
+        'c012856dbb84d119d2cc826b926a156eac73a3c280117bc534ee7ba9b518f259',
+      'macos-arm64':
+        'ffa522a4bcccf929b29af6d52d7d66d253aeed61281240bbd5da35f55a422c3c',
+    },
+    '13210-f55904ea3859': {
+      'linux-x86_64':
+        '0b2b020b350ee994d5a58769f3805a36e419c28c90a1ab4b69b2a234e3a15cbf',
+      'macos-arm64':
+        '9141d6d1e68ae906c6ac6152a8a382c946c7963d6dbdb311a6966827fb50010c',
+    },
+  },
 })
-
-const releases: ReadonlyArray<Release> = [
-  release('0.1.0-dev.2+8cd8230a9060', '2026-10-19T10:00:00Z'),
-  release('0.1.0-dev.1+5081812', '2026-10-18T10:00:00Z'),
-]
-
-export default releases

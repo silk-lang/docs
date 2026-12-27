@@ -24,7 +24,7 @@ const header = (h: HtmlBuilder<Message>): Html =>
     [
       h.span(
         [h.Class('label rounded-full bg-ink px-3 py-1.5 text-paper')],
-        ['Playground'],
+        ['Legacy playground'],
       ),
       h.h1(
         [
@@ -37,7 +37,7 @@ const header = (h: HtmlBuilder<Message>): Html =>
       h.p(
         [h.Class('max-w-[38.75rem] text-lg leading-prose text-muted')],
         [
-          'The Silk compiler runs on this page as WebAssembly and builds your program with its own WebAssembly backend, so nothing is sent to a server. The first run downloads the compiler and the standard library.',
+          'This archive runs an earlier version of Silk. Its syntax and library differ from the current docs. To try the new examples, install Silk locally. The first run downloads the compiler and the standard library.',
         ],
       ),
     ],

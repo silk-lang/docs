@@ -10,29 +10,13 @@ import { releases } from '../releases/data'
 import {
   type Download,
   INDEX_PATH,
-  MINISIGN_PUBLIC_KEY,
   RELEASES_URL,
   type Release,
 } from '../releases/release'
 import { docPageRouter } from '../route'
-import { badge, label, tag, textLink } from './home'
+import { INSTALL_LATEST, badge, label, tag, textLink } from './home'
 
 const SHOWN_RELEASES = 10
-
-// FORMATTING
-
-const mebibytes = (bytes: number): string =>
-  `${(bytes / (1024 * 1024)).toFixed(1)} MiB`
-
-// `0.1.0-dev.6+1aed5da1a342` reads as the version, then its build metadata.
-const splitVersion = (
-  version: string,
-): Readonly<{ name: string; build: string }> => {
-  const plus = version.indexOf('+')
-  return plus === -1
-    ? { name: version, build: '' }
-    : { name: version.slice(0, plus), build: version.slice(plus) }
-}
 
 // HEADER
 
@@ -58,27 +42,6 @@ const note = (
     ],
   )
 
-const publicKey = (
-  copiedCodeIds: CopiedCodeIds,
-  h: HtmlBuilder<Message>,
-): Html => {
-  const copy = copyButtonFor(copiedCodeIds, 'minisign-key', MINISIGN_PUBLIC_KEY)
-  return h.div(
-    [
-      h.Class(
-        'flex items-center justify-between gap-3 rounded border border-rule bg-paper py-1.5 pr-1.5 pl-3',
-      ),
-    ],
-    [
-      h.code(
-        [h.Class('min-w-0 text-[0.6875rem] break-all text-ink')],
-        [MINISIGN_PUBLIC_KEY],
-      ),
-      Code.copyButton(copy, h),
-    ],
-  )
-}
-
 const header = (copiedCodeIds: CopiedCodeIds, h: HtmlBuilder<Message>): Html =>
   h.div(
     [h.Class('flex flex-col gap-12 pt-12 md:gap-14 md:pt-24')],
@@ -102,7 +65,7 @@ const header = (copiedCodeIds: CopiedCodeIds, h: HtmlBuilder<Message>): Html =>
               ),
             ],
             [
-              'Prebuilt toolchains for macOS, Linux and Windows, newest first. Silk is in alpha, so expect APIs to move between versions.',
+              'Development builds for Linux x86-64 and Apple Silicon macOS. The installer selects the pinned build by default. These guides use the latest build.',
             ],
           ),
         ],
@@ -112,24 +75,31 @@ const header = (copiedCodeIds: CopiedCodeIds, h: HtmlBuilder<Message>): Html =>
         [
           note(
             'Install',
-            'Prefer an installer or a package manager? The install guide covers the install scripts for macOS, Linux and Windows, Scoop and mise.',
-            textLink(
-              'Install guide',
-              docPageRouter({ directory: 'get-started', slug: 'install' }),
+            'Use this command for the latest build on either platform.',
+            Code.codeBlock(
+              {
+                code: INSTALL_LATEST,
+                lang: 'shell',
+                copy: copyButtonFor(
+                  copiedCodeIds,
+                  'install-latest',
+                  INSTALL_LATEST,
+                ),
+              },
               h,
             ),
             h,
           ),
           note(
             'Automation',
-            'Fetching Silk in CI? The JSON index lists every release on this page with its files, sizes, checksums and signatures.',
+            'Find each build ID, its downloads and SHA-256 checksums in the JSON index.',
             textLink('index.json', INDEX_PATH, h),
             h,
           ),
           note(
             'Verify',
-            'Every file is signed with minisign. Check downloads against this public key:',
-            publicKey(copiedCodeIds, h),
+            'The installer checks the archive against the release manifest. For a manual download, compare its SHA-256 with the value below.',
+            textLink('Release manifest', RELEASES_URL, h),
             h,
           ),
         ],
@@ -204,26 +174,7 @@ const downloadRow = (
             'row-start-3 font-mono text-xs text-muted md:py-4 md:pr-4 md:text-[0.8125rem]',
           ),
         ],
-        [
-          download.signatureUrl === null
-            ? '-'
-            : h.a(
-                [
-                  h.Href(download.signatureUrl),
-                  h.AriaLabel(`minisign signature for ${download.fileName}`),
-                  h.Class('underline underline-offset-4 hover:text-ink'),
-                ],
-                ['minisig'],
-              ),
-        ],
-      ),
-      h.td(
-        [
-          h.Class(
-            'col-start-2 row-start-1 text-right font-mono text-xs whitespace-nowrap text-body md:py-4 md:pr-6 md:text-[0.8125rem]',
-          ),
-        ],
-        [mebibytes(download.size)],
+        [h.code([h.Class('block max-w-xs break-all')], [download.sha256])],
       ),
       h.td(
         [h.Class('col-start-2 row-start-3 text-right md:py-3')],
@@ -259,8 +210,7 @@ const downloadTable = (
               headerCell('OS', 'w-40', h),
               headerCell('Arch', 'w-32', h),
               headerCell('Filename', '', h),
-              headerCell('Signature', 'w-32', h),
-              headerCell('Size', 'w-28 pr-6 text-right', h),
+              headerCell('SHA-256', 'w-64', h),
               h.th(
                 [h.Scope('col'), h.Class('w-36')],
                 [h.span([h.Class('sr-only')], ['Download'])],
@@ -292,7 +242,6 @@ const releaseMeta = (
   isLatest: boolean,
   h: HtmlBuilder<Message>,
 ): Html => {
-  const { name, build } = splitVersion(release.version)
   return h.div(
     [
       h.Class(
@@ -307,14 +256,7 @@ const releaseMeta = (
             [h.Class('flex flex-wrap items-center gap-2.5')],
             [
               isLatest ? badge('Latest', h) : h.empty,
-              release.isPrerelease ? tag('dev build', h) : h.empty,
-              h.time(
-                [
-                  h.Datetime(release.publishedAt),
-                  h.Class('font-mono text-xs text-muted md:text-[0.8125rem]'),
-                ],
-                [release.publishedAt.slice(0, 10)],
-              ),
+              release.isPinned ? tag('Pinned', h) : h.empty,
             ],
           ),
           h.div(
@@ -330,18 +272,8 @@ const releaseMeta = (
                     'text-[2.25rem] leading-tight font-extrabold tracking-tighter break-all md:text-5xl',
                   ),
                 ],
-                [name],
+                [release.version],
               ),
-              build === ''
-                ? h.empty
-                : h.p(
-                    [
-                      h.Class(
-                        'font-mono text-[0.8125rem] break-all text-muted md:text-lg',
-                      ),
-                    ],
-                    [build],
-                  ),
             ],
           ),
         ],
@@ -349,7 +281,7 @@ const releaseMeta = (
       h.div(
         [h.Class('flex flex-wrap gap-x-7 gap-y-2 md:pb-1.5')],
         [
-          textLink('Release notes', release.notesUrl, h),
+          textLink('Source commit', release.sourceUrl, h),
           ...(isLatest
             ? [
                 textLink(
@@ -376,7 +308,7 @@ const releaseSection = (
   h: HtmlBuilder<Message>,
 ): Html =>
   h.keyed('section')(
-    release.tag,
+    release.version,
     [
       h.AriaLabel(`Silk ${release.version}`),
       h.Class(
@@ -387,23 +319,29 @@ const releaseSection = (
   )
 
 const releaseList = (h: HtmlBuilder<Message>): Html =>
-  Array.match(Array.take(releases, SHOWN_RELEASES), {
-    onEmpty: () =>
-      h.p([h.Class('text-muted')], ['No releases are published yet.']),
-    onNonEmpty: shown =>
-      h.div(
-        [h.Class('flex flex-col')],
-        [
-          h.p(
-            [h.Class('label pb-5 text-muted')],
-            ['All releases · newest first'],
-          ),
-          ...Array.map(shown, (release, index) =>
-            releaseSection(release, index === 0, h),
-          ),
-        ],
-      ),
-  })
+  Array.match(
+    Array.filter(
+      releases,
+      (release, index) => index < SHOWN_RELEASES || release.isPinned,
+    ),
+    {
+      onEmpty: () =>
+        h.p([h.Class('text-muted')], ['No releases are published yet.']),
+      onNonEmpty: shown =>
+        h.div(
+          [h.Class('flex flex-col')],
+          [
+            h.p(
+              [h.Class('label pb-5 text-muted')],
+              ['Recent builds and the installer pin'],
+            ),
+            ...Array.map(shown, (release, index) =>
+              releaseSection(release, index === 0, h),
+            ),
+          ],
+        ),
+    },
+  )
 
 export const view = (
   copiedCodeIds: CopiedCodeIds,
@@ -424,7 +362,7 @@ export const view = (
           h.p(
             [h.Class('text-sm text-muted')],
             [
-              'Older builds, the bare compiler and build receipts are on ',
+              'Find older builds in the ',
               h.a(
                 [
                   h.Href(RELEASES_URL),
@@ -432,7 +370,7 @@ export const view = (
                     'font-semibold text-ink underline underline-offset-4',
                   ),
                 ],
-                ['GitHub'],
+                ['release manifest'],
               ),
               '.',
             ],

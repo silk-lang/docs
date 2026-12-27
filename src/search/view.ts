@@ -306,7 +306,7 @@ const recentSearchesView = (model: Model, h: HtmlBuilder<Message>): Html =>
   Array.match(model.recentSearches, {
     onEmpty: () =>
       statusMessage(
-        'Search the guides, the book, the language reference and every declaration in the standard library.',
+        'Search the book, guides, language reference and standard library.',
         h,
       ),
     onNonEmpty: queries =>

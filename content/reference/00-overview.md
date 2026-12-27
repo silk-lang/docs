@@ -1,40 +1,31 @@
 # Silk language reference
 
-## What this covers
+For a complete example on these pages, save the code as `main.silk` and run the following commands in the same directory.
 
-This is the reference for the core Silk language: syntax, rules and the diagnostics that enforce them. It is terse on purpose. The Silk book teaches, and this reference is where you look things up.
+```sh
+silk -o demo main.silk
+./demo
+```
 
-Every example on these pages was compiled with `silk check` or run with `silk run` on Silk 0.1.0. A program example exits with status 0 when its checks pass, unless the text around it says otherwise. The quoted diagnostics are the compiler's own text.
+Most examples check their result through the exit status. A successful run can be silent. Examples with multiple files give their own build instructions.
 
-## How a page is laid out
+## Reading a program
 
-1. **Summary.** One or two sentences on what the page covers.
-2. **Syntax.** The grammar in the notation below.
-3. **Rules.** What the compiler accepts and what each form means, as short bullets.
-4. **Examples.** Small complete programs that compile.
-5. **Diagnostics.** The error codes for this topic, with their messages.
-6. **See also.** Related reference pages and std lib API pages.
+- [Syntax and control flow](/docs/reference/syntax) covers statements, bindings, loops and the entry point.
+- [Values and types](/docs/reference/values) covers numbers, structs, arrays, slices and text.
+- [Enums and patterns](/docs/reference/patterns) covers `match`, `if let`, `while let`, `Option`, `Result` and `try`.
+- [Functions and interfaces](/docs/reference/functions) covers methods, pipes, closures, generic bounds and dynamic dispatch.
 
-## Grammar notation
+## Following data and work
 
-| Notation | Meaning |
-| --- | --- |
-| `'fn'` | A literal token |
-| `Name` | Another grammar rule |
-| `x?` | Optional |
-| `x*` / `x+` | Zero or more / one or more |
-| `a \| b` | Either |
-| `( … )` | Grouping |
+- [Ownership and borrowing](/docs/reference/ownership) explains when a value moves, how long references last and when cleanup runs.
+- [Effects and services](/docs/reference/effects) explains deferred work, typed failures and how to supply a provider.
 
-## Pages
+## Building across boundaries
 
-| Part | Pages |
-| --- | --- |
-| Basics | Lexical structure · Values and primitive types · Bindings and statements · Expressions and operators · Control flow · Program entry and termination |
-| Data | Structs, tuples and arrays · Enums and unions · Patterns and match |
-| Functions and abstraction | Functions and methods · Closures and callable types · Generics · Interfaces and impls |
-| Memory and ownership | Ownership and moves · Borrowing · Lifetimes · Allocation and shared ownership |
-| Effects and services | Effects and run · Typed failures · Services and providers |
-| Concurrency | Fibers and scheduling · Suspension and cancellation |
-| Static evaluation | Static evaluation · Static control flow and reflection · Package parameters |
-| Advanced | Unsafe code and C interop · Intrinsics |
+- [Modules and visibility](/docs/reference/modules) covers imports, public APIs and package boundaries.
+- [C interop](/docs/reference/c-interop) covers header imports, unsafe calls and symbols exported to C.
+- [Compile-time evaluation](/docs/reference/static-evaluation) covers constants, configuration and reflection.
+- [Contracts and verification](/docs/reference/verification) explains what `silk verify` checks and how to read a proof report.
+
+For a compact list of spellings, see the [quick reference](/docs/appendix/overview). For a compiler error, start with [diagnostics](/docs/appendix/diagnostics).
