@@ -1,6 +1,6 @@
 import { HashMap, HashSet, Option } from 'effect'
 
-import { DemoTopic, FibersRun, InstallMethod } from './landing'
+import { InstallMethod } from './landing'
 import { DocState, Model } from './model'
 import * as Playground from './playground'
 import { type AppRoute } from './route'
@@ -20,9 +20,7 @@ export const testModel = (route: AppRoute): Model =>
     requestedDocumentKeys: HashSet.empty(),
     versionCatalogs: HashMap.empty(),
     search: Search.init().model,
-    installMethod: InstallMethod.Unix(),
-    demoTopic: DemoTopic.Fibers(),
-    fibersRun: FibersRun.Idle(),
+    installMethod: InstallMethod.Latest(),
     playground: Playground.init().model,
     snippet: Snippet.init().model,
   })

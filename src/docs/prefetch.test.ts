@@ -23,35 +23,29 @@ describe('document prefetching', () => {
   test('a downloaded document shows at once when its page opens', () => {
     const model = {
       ...testModel(ownership),
-      documents: HashMap.make(['book/lifetimes-in-practice', document]),
+      documents: HashMap.make(['book/tests', document]),
     }
-    const { model: nextModel } = update(
-      model,
-      changeUrlTo('/docs/book/lifetimes-in-practice'),
-    )
+    const { model: nextModel } = update(model, changeUrlTo('/docs/book/tests'))
     expect(nextModel.doc).toEqual(
-      DocState.Loaded({ key: 'book/lifetimes-in-practice', document }),
+      DocState.Loaded({ key: 'book/tests', document }),
     )
   })
 
   test('a document that is not downloaded yet loads once', () => {
     const { model: loadingModel, commands = [] } = update(
       testModel(ownership),
-      changeUrlTo('/docs/book/lifetimes-in-practice'),
+      changeUrlTo('/docs/book/tests'),
     )
     expect(loadingModel.doc._tag).toBe('Loading')
     expect(commands.map(command => command.name)).toContain('LoadDocument')
 
     const { model: samePointModel, commands: pointCommands = [] } = update(
       loadingModel,
-      Message.PointedAtDocLink({ key: 'book/lifetimes-in-practice' }),
+      Message.PointedAtDocLink({ key: 'book/tests' }),
     )
     expect(pointCommands).toEqual([])
     expect(
-      HashSet.has(
-        samePointModel.requestedDocumentKeys,
-        'book/lifetimes-in-practice',
-      ),
+      HashSet.has(samePointModel.requestedDocumentKeys, 'book/tests'),
     ).toBe(true)
   })
 })

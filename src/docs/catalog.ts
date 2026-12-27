@@ -1,13 +1,8 @@
 import { Array, Option, pipe } from 'effect'
 
-import { generatedGroups } from './generated'
 import { writtenGroups } from './written'
 
-// Every documentation page lives at /docs/<directory>/<slug> and is backed by
-// content/<directory>/<slug>.md, or content/<directory>/<NN>-<slug>.md for the
-// hand-written sections, whose file names carry their sidebar position. Groups
-// only decide where a page appears in the sidebar, so a page can move between
-// groups without changing its URL.
+// Numbered files under content/<directory>/ become /docs/<directory>/<slug>.
 
 export type DocPage = Readonly<{
   directory: string
@@ -23,10 +18,7 @@ export type DocGroup = Readonly<{
   pages: ReadonlyArray<DocPage>
 }>
 
-export const groups: ReadonlyArray<DocGroup> = [
-  ...writtenGroups,
-  ...generatedGroups,
-]
+export const groups: ReadonlyArray<DocGroup> = writtenGroups
 
 export const allPages: ReadonlyArray<DocPage> = Array.flatMap(
   groups,

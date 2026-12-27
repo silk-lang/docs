@@ -407,7 +407,7 @@ export const view = Submodel.defineView<Model, Message>((model, h): Html =>
           h.p(
             [h.Class('max-w-[38.75rem] text-lg leading-prose text-muted')],
             [
-              'Paste Silk, format it, set the size and colors, and download a PNG.',
+              'Paste code and download a PNG. Formatting and diagnostics here use the legacy playground compiler.',
             ],
           ),
         ],

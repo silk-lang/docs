@@ -162,7 +162,7 @@ const versionHref = (
         maybeCurrent,
         Option.flatMap(page => Catalog.findPage(page.directory, page.slug)),
         Option.match({
-          onNone: () => '/docs',
+          onNone: () => '/docs/std/overview',
           onSome: page => Catalog.pagePath(page),
         }),
       ),
@@ -208,11 +208,7 @@ const pickerItem = (
     ],
   )
 
-// Picks the release the standard library reference describes, on its pages.
-// The current docs follow the newest release; every release has an archived
-// copy under /v/. Hand-written pages are not versioned, so they show no
-// picker. The menu is keyed by the page, so it closes when a reader picks a
-// version.
+// Archived releases have a separate set of module names.
 export const versionPicker = (
   context: Catalog.DocsContext,
   maybeCurrent: Option.Option<Catalog.DocPage>,
@@ -225,12 +221,7 @@ export const versionPicker = (
     return h.empty
   }
   const isLatest = Option.isNone(context.maybeVersion)
-  const currentLabel = Option.getOrElse(
-    Option.orElse(context.maybeVersion, () =>
-      Option.map(Versions.maybeLatest, latest => latest.version),
-    ),
-    () => 'Latest',
-  )
+  const currentLabel = Option.getOrElse(context.maybeVersion, () => 'Current')
   const pagePathKey = Option.match(maybeCurrent, {
     onNone: () => context.indexPath,
     onSome: page => context.pagePath(page),
@@ -254,7 +245,7 @@ export const versionPicker = (
             [
               h.span(
                 [h.Class('label text-[0.625rem] text-muted')],
-                [isLatest ? 'Latest' : 'Version'],
+                [isLatest ? 'Library' : 'Archive'],
               ),
               h.span(
                 [h.Class('truncate font-mono text-[0.8125rem] text-ink')],
@@ -279,11 +270,8 @@ export const versionPicker = (
             [h.Class('flex flex-col')],
             [
               pickerItem(
-                'Latest',
-                Option.match(Versions.maybeLatest, {
-                  onNone: () => '',
-                  onSome: latest => latest.version,
-                }),
+                'Current',
+                '',
                 versionHref(Option.none(), maybeCurrent),
                 Option.isNone(context.maybeVersion),
                 h,
@@ -292,7 +280,10 @@ export const versionPicker = (
                 pickerItem(
                   entry.version,
                   shortDate(entry.publishedAt),
-                  versionHref(Option.some(entry.version), maybeCurrent),
+                  versionHref(
+                    Option.some(entry.version),
+                    isLatest ? Option.none() : maybeCurrent,
+                  ),
                   Option.contains(context.maybeVersion, entry.version),
                   h,
                 ),
@@ -306,7 +297,7 @@ export const versionPicker = (
                 'mt-1 border-t border-rule px-2.5 pt-2 pb-1 text-xs text-muted hover:text-ink',
               ),
             ],
-            ['All versions'],
+            ['Library archive'],
           ),
         ],
       ),
@@ -778,7 +769,7 @@ export const indexView = (
             h.p(
               [h.Class('text-lg leading-[1.65] text-body md:text-xl')],
               [
-                'New to Silk? Install it and take the tour, then read the book. The language reference, the guides and the standard library are here when you need the details.',
+                'Start with a running program, learn the language through a small project or look up a command, type or library module.',
               ],
             ),
           ],
@@ -808,7 +799,7 @@ export const indexView = (
                   [h.Class('flex flex-col gap-1.5 text-sm')],
                   pipe(
                     group.pages,
-                    Array.take(6),
+                    Array.take(12),
                     Array.map(page =>
                       h.keyed('li')(
                         Catalog.pageKey(page),
@@ -828,10 +819,10 @@ export const indexView = (
                     ),
                   ),
                 ),
-                group.pages.length > 6
+                group.pages.length > 12
                   ? h.p(
                       [h.Class('text-xs text-muted')],
-                      [`and ${group.pages.length - 6} more in the sidebar`],
+                      [`and ${group.pages.length - 12} more in the sidebar`],
                     )
                   : h.empty,
               ],

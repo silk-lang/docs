@@ -3,7 +3,6 @@ import { describe, test } from 'vitest'
 
 import { CopyCode, WaitBeforeHidingCopied, update, view } from '../main'
 import { Message } from '../message'
-import { MINISIGN_PUBLIC_KEY } from '../releases/release'
 import { AppRoute } from '../route'
 import { testModel } from '../testModel'
 
@@ -13,37 +12,33 @@ describe('releases page', () => {
       { update, view },
       given(testModel(AppRoute.Releases())),
       expect(role('heading', { name: 'Download Silk.' })).toExist(),
-      expect(role('heading', { name: '0.1.0-dev.2' })).toExist(),
-      expect(role('heading', { name: '0.1.0-dev.1' })).toExist(),
+      expect(role('heading', { name: '13210-f55904ea3859' })).toExist(),
+      expect(role('heading', { name: '11966-ba5700315b13' })).toExist(),
       expect(text('Latest')).toExist(),
+      expect(text('Pinned')).toExist(),
+      expect(role('link', { name: 'silk-macos-arm64.tar.gz' })).toExist(),
+      expect(role('link', { name: 'silk-linux-x86_64.tar.gz' })).toExist(),
       expect(
-        role('link', {
-          name: 'silk-0.1.0-dev.2+8cd8230a9060-aarch64-apple-darwin.tar.gz',
-        }),
+        text(
+          '0b2b020b350ee994d5a58769f3805a36e419c28c90a1ab4b69b2a234e3a15cbf',
+        ),
       ).toExist(),
-      expect(
-        role('link', {
-          name: 'silk-0.1.0-dev.2+8cd8230a9060-x86_64-pc-windows-msvc.zip',
-        }),
-      ).toExist(),
-      expect(text('6.3 MiB')).toExist(),
     )
   })
 
-  test('the minisign public key can be copied', () => {
+  test('the latest install command can be copied', () => {
     scene(
       { update, view },
       given(testModel(AppRoute.Releases())),
-      expect(text(MINISIGN_PUBLIC_KEY)).toExist(),
       click(role('button', { name: 'Copy code' })),
       Command.resolve(
         CopyCode,
-        Message.SucceededCopyCode({ codeId: 'minisign-key' }),
+        Message.SucceededCopyCode({ codeId: 'install-latest' }),
       ),
       expect(role('button', { name: 'Copied' })).toExist(),
       Command.resolve(
         WaitBeforeHidingCopied,
-        Message.CompletedWaitBeforeHidingCopied({ codeId: 'minisign-key' }),
+        Message.CompletedWaitBeforeHidingCopied({ codeId: 'install-latest' }),
       ),
     )
   })

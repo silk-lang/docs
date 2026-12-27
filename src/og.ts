@@ -8,7 +8,7 @@ export const OG_IMAGE_HEIGHT = 630
 
 export const SITE_NAME = 'Silk'
 export const SITE_DESCRIPTION =
-  'Silk is a systems language where every function states what it returns, how it can fail, and what it needs, and the compiler holds everyone to it.'
+  'Silk is a systems language with checked borrows, lazy effects, direct C imports and incremental builds.'
 
 export type OgCard = Readonly<{
   path: string
@@ -17,13 +17,13 @@ export type OgCard = Readonly<{
   footer: string
 }>
 
-const TAGLINE = 'Built for the way software is written today'
+const TAGLINE = 'Systems programming with Silk'
 
 export const homeCard: OgCard = {
   path: '/og/home.png',
   label: '',
   title: TAGLINE,
-  footer: 'Guardrails, not trust',
+  footer: 'Linux x86-64 · Apple Silicon macOS',
 }
 
 export const docsCard: OgCard = {
@@ -43,7 +43,7 @@ export const releasesCard: OgCard = {
 export const playgroundCard: OgCard = {
   path: '/og/playground.png',
   label: 'Playground',
-  title: 'Run Silk in your browser',
+  title: 'Legacy Silk playground',
   footer: TAGLINE,
 }
 

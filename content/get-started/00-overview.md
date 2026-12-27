@@ -1,14 +1,10 @@
-# Silk: Get started
+# Get started with Silk
 
-## Overview
+Silk is a systems language with checked borrows, lazy effects and direct access to C headers. A single source file is enough to start.
 
-Four short pages take you from no Silk at all to a running program and an editor that highlights it. Read them in order.
+1. [Install Silk](/docs/get-started/install) on Linux x86-64 or Apple Silicon macOS.
+2. [Run your first program](/docs/get-started/your-first-program) and find the executable.
+3. [Take the tour](/docs/get-started/a-tour-of-silk) to see how a function declares what it needs and how it can fail.
+4. [Set up your editor](/docs/get-started/editor-setup) for diagnostics and navigation.
 
-| Page | What you do there |
-| --- | --- |
-| 1. Install | Run `install.sh` to put `silk` and its standard library in `~/.silk`, set up your `PATH`, and check the signature. Also covers pinning, upgrading and uninstalling. |
-| 2. Your first program | Create a package with `silk init`, read the files it makes, pass arguments with `silk run --`, set the exit status, and build an executable. |
-| 3. A tour of Silk | Read one 93-line program that shows structs, unions, `match`, borrows, moves and an effect that can fail, with the reference page for each. |
-| 4. Editor setup | Get highlighting in VS Code, Zed, tree-sitter editors and web pages, and run the language server, `silk lsp`, for errors, completion and navigation as you type. |
-
-After this, the Silk book teaches the language in order, and the Language reference has the full rules.
+If you prefer learning by building, [the Silk book](/docs/book/overview) takes a small inventory program from its first function to a tested module.

@@ -36,12 +36,12 @@ export const view = (h: HtmlBuilder<Message>): Html =>
                     'text-[2.75rem] leading-none font-extrabold tracking-tighter md:text-[4rem]',
                   ),
                 ],
-                ['Every version', h.span([h.Class('text-signal')], ['.'])],
+                ['Library archive', h.span([h.Class('text-signal')], ['.'])],
               ),
               h.p(
                 [h.Class('text-lg leading-[1.65] text-body')],
                 [
-                  'The standard library reference of every release, generated from its source. ',
+                  'These references describe earlier versions of Silk. ',
                   h.a(
                     [
                       h.Href(docsRouter()),
@@ -51,7 +51,7 @@ export const view = (h: HtmlBuilder<Message>): Html =>
                     ],
                     ['The current docs'],
                   ),
-                  ' follow the newest release, and the guides are always current.',
+                  ' cover the new compiler and library.',
                 ],
               ),
             ],

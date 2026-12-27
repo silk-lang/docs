@@ -2,16 +2,12 @@
 // which the `versions` Vite plugin (scripts/versions-plugin.ts) copies to
 // /v/ in the site and lists for the version picker.
 //
-//   node scripts/versions.ts [--sync-latest]
+//   node scripts/versions.ts
 //
 // Only what is generated is versioned: a release's archive is its standard
 // library reference, generated from the release tag in silk-lang/silk. The
 // hand-written pages always show the current docs. Pages are stored once by
 // content hash, so a page that did not change between releases costs nothing.
-//
-// --sync-latest also replaces content/std and src/docs/generated.ts with the
-// standard library of the newest release, so the deployed site, its landing
-// page module list included, always shows the newest release.
 //
 // .versions/ doubles as a cache: a release whose sources and archive format
 // did not change since the last run is kept as it is. The deploy keeps the
@@ -47,7 +43,6 @@ import {
   SOURCE_REPOSITORY as SILK_REPOSITORY,
   hasStdlib,
   syncStdlib,
-  writeStdlib,
 } from './sync-silk-docs.ts'
 
 const docsRoot = resolve(import.meta.dirname, '..')
@@ -295,7 +290,6 @@ const pruneDocuments = (catalogs: ReadonlyArray<ArchivedCatalog>): void => {
 // MAIN
 
 const main = async (): Promise<void> => {
-  const syncLatest = process.argv.includes('--sync-latest')
   const releases = await fetchReleases()
   const gitDir = silkGitDir()
   mkdirSync(DOCUMENTS_DIR, { recursive: true })
@@ -396,17 +390,6 @@ const main = async (): Promise<void> => {
   console.log(
     `${archived.length} versions, ${readdirSync(DOCUMENTS_DIR).length} distinct pages in .versions/`,
   )
-
-  const newest = archived[0]
-  if (syncLatest && newest !== undefined) {
-    const root = checkoutReference(gitDir, newest.tag)
-    const pages = syncStdlib(root, newest.tag, { skipUnparsable: true })
-    writeStdlib(pages, newest.tag)
-    rmSync(root, { recursive: true, force: true })
-    console.log(
-      `synced ${pages.length} standard library pages from ${newest.tag}`,
-    )
-  }
 }
 
 await main()

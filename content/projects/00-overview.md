@@ -1,22 +1,39 @@
-# Silk: Projects and packages
+# Create and run a project
 
-## Overview
+A project can start with a single file, `src/main.silk`. Run project commands from the directory that contains `src`.
 
-These pages cover how Silk code is organized and built, from a single file up to a workspace of packages.
+## Start from an empty directory
 
-| Page | What it covers |
+```sh
+silk init hello
+cd hello
+silk run
+```
+
+You should see `Hello, Silk!`. The initializer works offline. It creates `src/main.silk` and, if needed, a `.gitignore` for `/.silk-cache/`. In an existing directory, `silk init` leaves ignore rules alone and refuses to overwrite the entry file or initialize over a manifest or task file.
+
+For a walkthrough of `src/main.silk`, see [Your first program](/docs/get-started/your-first-program).
+
+## Build and run
+
+```sh
+silk build
+silk run
+silk run -- --help
+```
+
+`silk build` prints the executable path. In this project it is `.silk-cache/out/app`. `silk run` builds when needed, then runs the executable. Everything after `--` goes to your program, so the last command passes `--help` to `main`. This example ignores arguments.
+
+Run `silk build --watch` to rebuild after edits. To see what the compiler reused, run `silk build --trace`. Keep `.silk-cache/` out of version control. It holds local outputs, build state and test results.
+
+## Add files as you need them
+
+| To do this | Add |
 | --- | --- |
-| **The manifest** | Every key `silk.toml` accepts, with defaults and the errors for bad values. |
-| **Modules and imports** | How file paths become module names, `import` forms, and the import errors. |
-| **The standard library** | Where the std lib lives, how its modules are imported, and `--stdlib`. |
-| **Dependencies** | Path, git and URL dependencies, `silk add` and `silk remove`, and how names resolve. |
-| **Libraries and exports** | Building a library, the `exports` list, and linking a Silk library from C. |
-| **Workspaces** | Member packages, commands run from the root, `-p` and `--workspace`, and the shared output directory. |
-| **Targets and compilation settings** | Supported targets, cross builds, source facts and per-package code generation. |
-| **Build outputs and native linking** | Artifact kinds, where builds write, intermediate stages, C sources, native libraries and frameworks, and prebuilt archives. |
-| **Build plans and generated code** | Embedding package files, a package's typed `build.silk` plan, its tool steps and the tool sandbox. |
-| **Project templates** | `silk init --template` and `--list`, naming a template, writing one, and its `[[post-init]]` commands. |
-| **Tasks and build graphs** | `src/tasks.silk`: replacing `silk build`, `run`, `test` and `plan`, commands of your own, compilations, package overrides and requests. |
-| **Build steps and deferred values** | `Deferred` values, running programs with `Run`, `WriteFiles`, embedding, steps of your own, and the step cache. |
-| **Packaging releases** | `silk pack`: the source archive, documentation, binaries, checksums and minisign signatures to attach to a release, and `publish = false`. |
-| **Migrating from manifest builds** | Before and after for every removed `silk.toml` table and option: profiles, `[build]`, `[config]`, `[native]` lists, `[tasks]` hooks, `[[generate]]` and text plans. |
+| Split code into modules | Another `.silk` file under `src` and an [import](/docs/projects/dependencies) |
+| Use a local or Git package | [`silk.toml`](/docs/projects/dependencies) in the project directory |
+| Define more entry points or a release task | [`tasks.silk`](/docs/projects/tasks) beside `src` |
+| Generate files before compilation | A [build step](/docs/projects/build-plans) in `tasks.silk` |
+| Run several projects together | [`silk.work.toml`](/docs/projects/workspaces) in their common parent |
+
+For an isolated file outside a project, use the [compiler directly](/docs/tools/compiler).
