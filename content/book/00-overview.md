@@ -1,4 +1,4 @@
-# The Silk book
+# Inventory tutorial
 
 Build an inventory program for a shop. Two customers each want two items, but only three are in stock. The program must refuse the second order without changing the count.
 
@@ -9,7 +9,7 @@ silk init shop
 cd shop
 ```
 
-Work in this directory throughout the book. Each chapter gives the complete contents of the files you change.
+Stay in this directory for all four steps. Each step shows the full contents of the files you change.
 
 1. [Values and functions](/docs/book/values-and-functions) checks whether an order fits.
 2. [Ownership](/docs/book/ownership) updates a shelf through a mutable borrow.

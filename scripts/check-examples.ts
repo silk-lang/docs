@@ -14,13 +14,23 @@ const examples = [...pages].flatMap(([key, path]) => {
       throw new Error(`${key}: missing page ${target}`)
     }
   }
-  return [...markdown.matchAll(/^```silk([^\n]*)\n([\s\S]*?)^```$/gm)]
+  const blocks = [...markdown.matchAll(/^```silk([^\n]*)\n([\s\S]*?)^```$/gm)]
     .filter(match => match[1]?.trim() !== 'fragment')
     .map(match => ({
       location: `${key}:${markdown.slice(0, match.index).split('\n').length}`,
       mode: match[1]?.replace(/\btwoslash\b/, '').trim() ?? '',
       source: match[2] ?? '',
     }))
+  const parts = blocks.filter(block => block.mode === 'test-part')
+  if (parts.length === 0) return blocks
+  return [
+    ...blocks.filter(block => block.mode !== 'test-part'),
+    {
+      location: key,
+      mode: 'test',
+      source: parts.map(block => block.source).join('\n'),
+    },
+  ]
 })
 
 for (const { location, mode, source } of examples) {

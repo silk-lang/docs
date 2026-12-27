@@ -27,6 +27,8 @@ describe('landing page', () => {
         'Systems programming with Silk.',
       ),
       expect(role('link', { name: 'Take the tour' })).toExist(),
+      expect(role('link', { name: 'Start the tutorial' })).toExist(),
+      expect(role('link', { name: 'Effects in Silk' })).toExist(),
       expect(role('link', { name: 'Install' })).toExist(),
       expect(text('One program, annotated.')).toExist(),
       expect(text('--latest', { exact: false })).toExist(),

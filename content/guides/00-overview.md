@@ -16,6 +16,7 @@ silk -o demo main.silk
 
 ## Work with effects and I/O
 
+- [Effects in Silk](/docs/guides/effects-in-silk) builds a checkout quote with retries and a fallback price.
 - [Test I/O with a provider](/docs/guides/testing-with-providers) simulates short writes and errors.
 - [Schedule two reminders](/docs/guides/concurrent-io) runs two fibers with a virtual clock.
 - [Read an HTTP response](/docs/guides/http) checks a status and a header, then shows how to send a request.

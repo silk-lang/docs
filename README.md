@@ -31,6 +31,7 @@ Run `pnpm check:examples`. The checker validates internal page links and runs st
 | ------------------ | ------------------------------------------------------------------------------------------------ |
 | `silk`             | Build and run a complete program. Expect status zero. Run any named tests and check contracts.   |
 | `silk exit=42`     | Expect the program to exit with the given status.                                                |
+| `silk test-part`   | Combine all such blocks on the page in order and run them as one test file.                      |
 | `silk test`        | Run a test file without an entry point.                                                          |
 | `silk verify`      | Check a contract example without an entry point.                                                 |
 | `silk error=V0071` | Require compilation to fail with that code.                                                      |

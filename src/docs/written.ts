@@ -56,7 +56,7 @@ export const writtenGroups: ReadonlyArray<DocGroup> = [
   },
   {
     key: 'book',
-    title: 'The Silk book',
+    title: 'Inventory tutorial',
     showCount: true,
     pages: [
       page(
@@ -290,6 +290,12 @@ export const writtenGroups: ReadonlyArray<DocGroup> = [
         'http',
         'Read an HTTP response',
         'https://github.com/silk-lang/docs/blob/main/content/guides/07-http.md',
+      ),
+      page(
+        'guides',
+        'effects-in-silk',
+        'Effects in Silk',
+        'https://github.com/silk-lang/docs/blob/main/content/guides/08-effects-in-silk.md',
       ),
     ],
   },

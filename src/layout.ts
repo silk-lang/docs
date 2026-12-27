@@ -36,7 +36,14 @@ export const TOUR_PATH = docPageRouter({
   directory: 'get-started',
   slug: 'a-tour-of-silk',
 })
-export const BOOK_PATH = docPageRouter({ directory: 'book', slug: 'overview' })
+export const TUTORIAL_PATH = docPageRouter({
+  directory: 'book',
+  slug: 'overview',
+})
+export const EFFECTS_GUIDE_PATH = docPageRouter({
+  directory: 'guides',
+  slug: 'effects-in-silk',
+})
 export const INSTALL_PATH = docPageRouter({
   directory: 'get-started',
   slug: 'install',
@@ -105,8 +112,6 @@ const navLinks = (
   current: NavSection,
   h: HtmlBuilder<Message>,
 ): ReadonlyArray<Html> => [
-  navLink('Tour', TOUR_PATH, false, h),
-  navLink('Book', BOOK_PATH, false, h),
   navLink('Docs', docsRouter(), current === 'Docs', h),
   navLink('Releases', releasesRouter(), current === 'Releases', h),
   h.a(
@@ -229,7 +234,7 @@ export const siteFooter = <Message>(h: HtmlBuilder<Message>): Html =>
             ],
             [
               footerLink('Tour', TOUR_PATH, h),
-              footerLink('Book', BOOK_PATH, h),
+              footerLink('Tutorial', TUTORIAL_PATH, h),
               footerLink(
                 'Standard library',
                 docPageRouter({ directory: 'std', slug: 'overview' }),

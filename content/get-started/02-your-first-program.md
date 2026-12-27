@@ -37,4 +37,4 @@ silk build
 
 Silk finds `src/main.silk` automatically. The generated `.gitignore` keeps build output out of Git. You can add a [manifest](/docs/projects/dependencies) when you need dependencies or [tasks](/docs/projects/tasks) to customize the build.
 
-Next, [take the tour](/docs/get-started/a-tour-of-silk) or [start the book](/docs/book/overview).
+Next, [take the tour](/docs/get-started/a-tour-of-silk) or [start the inventory tutorial](/docs/book/overview).
