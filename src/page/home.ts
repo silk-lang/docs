@@ -428,7 +428,12 @@ const hero = (model: Model, h: HtmlBuilder<Message>): Html =>
                 [h.Class('flex flex-col gap-2.5 sm:flex-row sm:flex-wrap')],
                 [
                   buttonLink('Take the tour', Layout.TOUR_PATH, 'Signal', h),
-                  buttonLink('Read the book', Layout.BOOK_PATH, 'Outline', h),
+                  buttonLink(
+                    'Start the tutorial',
+                    Layout.TUTORIAL_PATH,
+                    'Outline',
+                    h,
+                  ),
                 ],
               ),
             ],
@@ -632,12 +637,12 @@ const typeKey = (h: HtmlBuilder<Message>): Html => {
       ),
       h.a(
         [
-          h.Href(Layout.TOUR_PATH),
+          h.Href(Layout.EFFECTS_GUIDE_PATH),
           h.Class(
             'hidden items-center gap-1.5 text-base font-semibold underline underline-offset-4 hover:text-signal lg:ml-auto lg:flex',
           ),
         ],
-        ['Take the tour', Icon.arrowRight('size-4', h)],
+        ['Effects in Silk', Icon.arrowRight('size-4', h)],
       ),
     ],
   )
@@ -811,7 +816,7 @@ const closing = (h: HtmlBuilder<Message>): Html =>
               ),
             ],
             [
-              'Start with silk init, then change the greeting and run it again. The book walks you through a small project with tests.',
+              'Start with silk init, then change the greeting and run it again. In the tutorial, you’ll build and test an inventory program.',
             ],
           ),
           h.div(
@@ -827,12 +832,12 @@ const closing = (h: HtmlBuilder<Message>): Html =>
                   buttonLink('Take the tour', Layout.TOUR_PATH, 'Ink', h),
                   h.a(
                     [
-                      h.Href(Layout.BOOK_PATH),
+                      h.Href(Layout.TUTORIAL_PATH),
                       h.Class(
                         'inline-flex items-center justify-center rounded border border-white px-6 py-3.5 text-base font-semibold text-white hover:bg-white hover:text-ink',
                       ),
                     ],
-                    ['Read the book'],
+                    ['Start the tutorial'],
                   ),
                 ],
               ),

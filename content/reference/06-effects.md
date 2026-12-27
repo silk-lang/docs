@@ -2,6 +2,8 @@
 
 Calling an `effect fn` captures its arguments. The body runs when a caller uses `run`. An effect can declare both the failures it may produce and the services it needs.
 
+For a hands-on introduction, build a checkout quote in [Effects in Silk](/docs/guides/effects-in-silk).
+
 ## Read a signature
 
 In `effect fn read() -> i32 ! ReadError ? Sensor`, a successful run gives an `i32`. The `!` introduces a list of possible error types and `?` introduces a list of required services. The call `read()` produces an `Effect<i32 ! ReadError ? Sensor>`.

@@ -60,4 +60,4 @@ Calling `order(2)` builds an effect. The pipeline passes it to `with`, which sup
 
 Change `order(2)` to `order(4)`. The `fail` exits the effect before subtraction. Since `main` also declares `! OrderError`, the failure reaches the entry point and the program exits with status 1.
 
-To change the stock after a successful order, continue with [the book](/docs/book/overview). For the rules behind `run` and `with`, see [Effects](/docs/reference/effects).
+To change the stock after a successful order, continue with [the inventory tutorial](/docs/book/overview). For the rules behind `run` and `with`, see [Effects](/docs/reference/effects).

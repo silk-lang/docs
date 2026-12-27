@@ -127,7 +127,7 @@ const metaForRoute = (route: AppRoute, flags: Flags): PageMeta =>
     Docs: () => ({
       path: '/docs',
       description:
-        'Install Silk and take the tour, read the book, and look up the language reference, the guides and the standard library.',
+        'Install Silk, take the tour, or build an inventory program. Browse the guides, language reference and standard library.',
       card: Og.docsCard,
     }),
     DocPage: ({ directory, slug }) =>

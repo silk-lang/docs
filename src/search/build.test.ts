@@ -8,7 +8,7 @@ import { pageSections } from './build'
 const page = (source: string, isReference: boolean) => ({
   key: isReference ? 'std/arena' : 'book/ownership',
   title: isReference ? 'silk.arena' : '4. Ownership',
-  groupTitle: isReference ? 'Standard library' : 'The Silk book',
+  groupTitle: isReference ? 'Standard library' : 'Inventory tutorial',
   isReference,
   document: parseMarkdown(source, { islands: islandAttributes }),
 })

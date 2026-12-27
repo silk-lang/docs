@@ -21,7 +21,7 @@ fn main() -> i32 {
 
 `Effect.provide` supplies a service for the work it wraps. `Effect.result()` exposes typed success or failure as a `Result`. `Effect.exit()` can also report interruption. A typed failure handler such as `Effect.catchAll` does not turn interruption into a successful value.
 
-`std.effects.with` takes an effect and a mutable service reference. `std.effects.retry` takes a factory for a fresh effect and a retry count. The factory receives the attempt number starting at zero. Only typed failures cause a retry. Use it for operations that are safe to repeat.
+`std.effects.with` takes an effect and a mutable service reference. `std.effects.retry` takes a factory for a fresh effect and a retry count. The factory receives the attempt number starting at zero. Only typed failures cause a retry. Use it for operations that are safe to repeat, such as [looking up a price](/docs/guides/effects-in-silk).
 
 ## Schedulers and fibers
 

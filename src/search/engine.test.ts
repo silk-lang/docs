@@ -7,7 +7,7 @@ import { type SearchIndex } from './record'
 const index: SearchIndex = {
   pages: [
     ['std/list', 'silk.list', 'Standard library'],
-    ['book/ownership', '4. Ownership', 'The Silk book'],
+    ['book/ownership', '4. Ownership', 'Inventory tutorial'],
   ],
   sections: [
     [0, '', 'silk.list', '', [], 'Growable lists that own their elements.', ''],

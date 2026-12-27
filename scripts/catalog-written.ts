@@ -5,7 +5,7 @@
 //
 // Each section is a folder in content/, and each page is a markdown file whose
 // name starts with its position: content/book/02-ownership.md is the second
-// chapter of the book and lives at /docs/book/ownership. The page title is the
+// step of the tutorial and lives at /docs/book/ownership. The page title is the
 // file's H1, except 00-overview.md, which is the section's "Overview". Every
 // file is parsed here too, so markdown the site cannot render fails the run.
 
@@ -26,7 +26,7 @@ export const sections: ReadonlyArray<
   Readonly<{ directory: string; title: string }>
 > = [
   { directory: 'get-started', title: 'Get started' },
-  { directory: 'book', title: 'The Silk book' },
+  { directory: 'book', title: 'Inventory tutorial' },
   { directory: 'reference', title: 'Language reference' },
   { directory: 'projects', title: 'Projects and packages' },
   { directory: 'tools', title: 'Tools' },
