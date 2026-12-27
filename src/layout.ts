@@ -6,7 +6,6 @@ import {
   docPageRouter,
   docsRouter,
   homeRouter,
-  playgroundRouter,
   releasesRouter,
   snippetRouter,
 } from './route'
@@ -241,7 +240,6 @@ export const siteFooter = <Message>(h: HtmlBuilder<Message>): Html =>
                 docPageRouter({ directory: 'guides', slug: 'overview' }),
                 h,
               ),
-              footerLink('Legacy playground', playgroundRouter(), h),
               footerLink('Code image', snippetRouter(), h),
               footerLink('Releases', releasesRouter(), h),
               footerLink('GitHub', GITHUB_URL, h),
