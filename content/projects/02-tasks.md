@@ -2,6 +2,8 @@
 
 A target describes something to compile. A task is a function you run by name. Define both in `tasks.silk` at the project root. Silk compiles this file for the host before it builds the selected target.
 
+Local tasks run with your user account's access, including during configuration. To run a task from GitHub with limited resources or declare the files your task needs, see [Run a remote task](/docs/projects/remote-tasks).
+
 ## Add a release task
 
 This example works with the `src/main.silk` created by [`silk init`](/docs/projects/overview). Save it as `tasks.silk` beside `src`.

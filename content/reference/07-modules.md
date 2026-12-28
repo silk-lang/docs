@@ -45,6 +45,10 @@ Only the entry file needs to appear on the command line. With direct compilation
 
 Keep imports together before other declarations. Wildcards are invalid. Several imports of the same module may select different names. Use an alias to resolve any local name collision. A `test import` is active only under [`silk test`](/docs/tools/testing).
 
+## Limit a selective import
+
+A selective import can end with a single-line `with { host: ... }` assertion. For example, `import codec { decode } with { host: none }` fails the build if Silk detects host operations through `decode`. Separate imports from the same module keep their own limits. See [Import permissions](/docs/projects/permissions) for named resources, diagnostics and the limits of static checking.
+
 ## Publish an API
 
 Top-level declarations and struct fields are private by default. A public function must expose types its callers can name. A public enum makes its variants public.

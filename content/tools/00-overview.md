@@ -6,6 +6,7 @@ Run `silk` from a project directory for everyday work. To see the installed comp
 
 | Command | Use it to |
 | --- | --- |
+| `silk --version --json` | Show the [installed compiler](/docs/get-started/install), commit and target |
 | `silk init hello` | [Create a runnable project](/docs/projects/overview) |
 | `silk build` | Compile the default target and print the output path |
 | `silk run -- arg` | Build, then pass `arg` to the program |
@@ -13,6 +14,9 @@ Run `silk` from a project directory for everyday work. To see the installed comp
 | `silk verify` | [Check contracts](/docs/tools/verification) across project targets |
 | `silk task --list` | List [custom tasks](/docs/projects/tasks) |
 | `silk task release` | Run a task named `release` if the project defines it |
+| `silk x --inspect github:owner/repo@1.2.0` | Read [remote task declarations](/docs/projects/remote-tasks) without running code |
+| `silk update greeting` | Update a [versioned Git dependency](/docs/projects/dependencies) |
+| `silk permissions --why` | Explain [host operations by import](/docs/projects/permissions) |
 | `silk plan > request.json` | Save a [build request](/docs/projects/build-plans) |
 | `silk compile request.json` | Compile from that request using the files on disk |
 | `silk graph build --all` | Inspect [workspace jobs](/docs/projects/workspaces) without running them |
