@@ -36,4 +36,6 @@ Run `silk build --watch` to rebuild after edits. To see what the compiler reused
 | Generate files before compilation | A [build step](/docs/projects/build-plans) in `tasks.silk` |
 | Run several projects together | [`silk.work.toml`](/docs/projects/workspaces) in their common parent |
 
+To try someone else's tool without adding it to this project, [run a remote task](/docs/projects/remote-tasks). To check what a library function can do, review its [import permissions](/docs/projects/permissions).
+
 For an isolated file outside a project, use the [compiler directly](/docs/tools/compiler).

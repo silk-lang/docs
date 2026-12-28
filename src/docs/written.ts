@@ -199,6 +199,18 @@ export const writtenGroups: ReadonlyArray<DocGroup> = [
         'Workspaces and watch mode',
         'https://github.com/silk-lang/docs/blob/main/content/projects/04-workspaces.md',
       ),
+      page(
+        'projects',
+        'remote-tasks',
+        'Run a remote task',
+        'https://github.com/silk-lang/docs/blob/main/content/projects/05-remote-tasks.md',
+      ),
+      page(
+        'projects',
+        'permissions',
+        'Import permissions',
+        'https://github.com/silk-lang/docs/blob/main/content/projects/06-permissions.md',
+      ),
     ],
   },
   {

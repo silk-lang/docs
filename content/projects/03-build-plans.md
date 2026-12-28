@@ -55,4 +55,4 @@ silk compile request.json
 
 Planning runs project configuration. If an imported generated file is missing, build once before planning. For a package, the request records the entry, options, absolute source directories and dependency bindings reached from that target.
 
-Replay reads the **current source files** at those locations. It does not read manifests, fetch dependencies or run generators. You can edit a function and replay immediately. Create a new plan after moving a package, changing build settings or adding an import that needs another dependency binding. Rebuild first if generated files need refreshing.
+Replay reads the **current source files** at those locations. It skips dependency resolution, downloads and generators. It rechecks recorded Git snapshot and trust data offline. If the request names a [policy manifest](/docs/projects/permissions), keep that file available for permission checks. Only replay requests you trust. You can edit a function and replay immediately. Create a new plan after moving a package, changing build settings or adding an import that needs another dependency binding. Rebuild first if generated files need refreshing.

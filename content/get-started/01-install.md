@@ -5,6 +5,7 @@ The installer supports **Linux x86-64** and **macOS on Apple Silicon**. It downl
 ```sh
 curl -fsSL https://releases.silklang.org/install.sh | sh -s -- --latest
 export PATH="$HOME/.silk/bin:$PATH"
+silk --version
 silk --help
 ```
 
@@ -18,13 +19,16 @@ The [release manifest](https://releases.silklang.org/releases.json) lists two ch
 curl -fsSL https://releases.silklang.org/install.sh | sh
 ```
 
-For a repeatable setup, choose an ID from [Downloads](/releases). This command installs the build used to check these examples.
+For a repeatable setup, install an exact semantic version with `--version` or a release ID from [Downloads](/releases) with `--release`. These two commands select the same build. Run either one.
 
 ```sh
-curl -fsSL https://releases.silklang.org/install.sh | sh -s -- --release 13210-f55904ea3859
+curl -fsSL https://releases.silklang.org/install.sh | sh -s -- --version 0.1.0-dev.13278+ga1b1ceb73931
+curl -fsSL https://releases.silklang.org/install.sh | sh -s -- --release 13278-a1b1ceb73931
 ```
 
-The installer checks the archive’s SHA-256 against the manifest, stores each build under `~/.silk/versions/<id>`, then points `~/.silk/bin/silk` at that build. Run the installer again with another ID to switch. To see the active ID, run `readlink "$HOME/.silk/bin/silk"`.
+Use `silk --version --json` to record the semantic version, release ID, full commit and host target in a build log. In this version, `dev.13278` identifies a prerelease and `+ga1b1ceb73931` identifies its source commit. Older builds that predate the version index can still be installed by ID.
+
+The installer checks the archive’s SHA-256 against the manifest, stores each build under `~/.silk/versions/<id>`, then points `~/.silk/bin/silk` at that build. Run the installer again to switch. Projects can [require a compiler version](/docs/projects/dependencies) without changing the installed build.
 
 Set `SILK_HOME` in your shell before installing to use a different location. Put `$SILK_HOME/bin` on your path in that case.
 
