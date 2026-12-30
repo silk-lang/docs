@@ -13,6 +13,7 @@ silk -o demo main.silk
 - [Sort and search a collection](/docs/guides/collections) uses a growable vector and borrowed slices.
 - [Find and read files](/docs/guides/files-and-directories) selects Markdown files from a directory.
 - [Convert TOML to JSON](/docs/guides/json-and-toml) uses a struct as the common format.
+- [Validate data with schemas](/docs/guides/schemas) checks service settings, maps JSON keys and converts text to an enum.
 
 ## Work with effects and I/O
 

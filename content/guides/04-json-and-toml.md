@@ -41,4 +41,6 @@ The first error means decoding failed. Try changing `true` to an invalid TOML to
 
 ## Choose a document model
 
-Use `std.toml.parse` or `std.json.JsonDoc.parse` for a document whose keys you discover at runtime. A typed conversion preserves the fields you model. It does not preserve comments or whitespace. See [Text and data formats](/docs/std/text-and-data) for schema validation and other formats.
+Use `std.toml.parse` or `std.json.JsonDoc.parse` for a document whose keys you discover at runtime. A typed conversion preserves the fields you model. It does not preserve comments or whitespace.
+
+To limit `retries` or use a different JSON key for it, see [Validate data with schemas](/docs/guides/schemas). See [Text and data formats](/docs/std/text-and-data) for other formats.
