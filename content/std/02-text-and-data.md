@@ -17,7 +17,8 @@ Use [Count and format text](/docs/guides/text-and-formatting) for a complete for
 ## Documents and schemas
 
 - `std.json.JsonDoc.parse(a, input)` builds an owned tree. Iterate with `doc.entries(id)` or look up a path with `std.json.pointer.resolve`. A node ID belongs to that document. `doc.asNumber(id)` retains the number's original decimal spelling.
-- `std.schema.json` reads and writes typed records. `std.json.schema.Schema` checks a dynamic document against a JSON Schema. A validation result of `.Ok(false)` means the document failed a rule. `.Err` indicates a problem such as an unsupported keyword or allocation failure.
+- `std.schema` defines rules for Silk values. `Schema.validate` returns `.Ok(true)` or the first validation error. `std.schema.json` can apply the same rules when reading and writing typed records. See [Validate data with schemas](/docs/guides/schemas).
+- `std.json.schema.Schema` checks a dynamic document against a JSON Schema. A validation result of `.Ok(false)` means the document failed a rule. `.Err` indicates a problem such as an unsupported keyword or allocation failure.
 - `std.toml.parse` returns a `TomlDoc`. `std.toml.decode<T>` produces a typed value. See [Convert TOML to JSON](/docs/guides/json-and-toml).
 - `std.yaml`, `std.xml`, `std.msgpack`, and `std.markdown` provide separate document parsers. Check the [format guides](https://github.com/silk-lang/silk/tree/main/stdlib) for the supported syntax. Typed adapters include `std.schema.yaml` and `std.schema.msgpack`.
 

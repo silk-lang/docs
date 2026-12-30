@@ -309,6 +309,12 @@ export const writtenGroups: ReadonlyArray<DocGroup> = [
         'Effects in Silk',
         'https://github.com/silk-lang/docs/blob/main/content/guides/08-effects-in-silk.md',
       ),
+      page(
+        'guides',
+        'schemas',
+        'Validate data with schemas',
+        'https://github.com/silk-lang/docs/blob/main/content/guides/09-schemas.md',
+      ),
     ],
   },
   {
