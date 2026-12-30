@@ -27,7 +27,6 @@
 /docs/guides/no-libc-linux-and-webassembly /docs/tools/compiler 301
 /docs/guides/output-logging-and-standard-input /docs/std/io-and-system 301
 /docs/guides/regular-expressions /docs/std/text-and-data 301
-/docs/guides/schemas /docs/std/text-and-data 301
 /docs/guides/time-and-randomness /docs/std/io-and-system 301
 /docs/guides/tls-certificates-and-trust /docs/std/networking 301
 /docs/guides/tracing-requests /docs/std/development-tools 301
